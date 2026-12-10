@@ -63,7 +63,7 @@ Las dos familias se describen con la **misma estructura matemática**, con la tr
 
 ### 2.2 Diferencias: regiones de estabilidad y de respuesta en frecuencia
 
-![Región de estabilidad (sombreada) y respuesta en frecuencia (línea roja) en los planos s y z](Tema6_GrupoA_img/fig01_regiones_plano_s_y_z.png)
+![Región de estabilidad (sombreada) y respuesta en frecuencia (línea roja) en los planos s y z](fig01_regiones_plano_s_y_z.png)
 
 | | **Plano $s$ (analógico)** | **Plano $z$ (digital)** |
 |---|---|---|
@@ -135,7 +135,7 @@ Se evalúa el mapeo inverso en el eje imaginario $s=j\Omega$:
 
 $$z\Big|_{s=j\Omega}=\frac{1}{1-j\Omega T}=\frac{1+j\Omega T}{1+\Omega^2T^2}$$
 
-![Mapeo de la derivada: el eje jΩ del plano s se convierte en una circunferencia de radio 1/2 centrada en 1/2](Tema6_GrupoA_img/fig02_derivada_mapeo_circunferencia.png)
+![Mapeo de la derivada: el eje jΩ del plano s se convierte en una circunferencia de radio 1/2 centrada en 1/2](fig02_derivada_mapeo_circunferencia.png)
 
 **Resultado:** el eje $j\Omega$ no va a la circunferencia unidad, sino a una **circunferencia de radio $\tfrac12$ centrada en $z=\tfrac12$**.
 
@@ -145,7 +145,7 @@ $$z\Big|_{s=j\Omega}=\frac{1}{1-j\Omega T}=\frac{1+j\Omega T}{1+\Omega^2T^2}$$
 
 ### 4.3 Cómo se transforma todo el plano
 
-![Cuadrícula del plano s (derecha) y su imagen en el plano z (izquierda) con el mapeo de la derivada](Tema6_GrupoA_img/fig03_derivada_plano_completo.png)
+![Cuadrícula del plano s (derecha) y su imagen en el plano z (izquierda) con el mapeo de la derivada](fig03_derivada_plano_completo.png)
 
 Cada recta del plano $s$ (verticales: $\operatorname{Re}\{s\}=$ cte; horizontales: $\operatorname{Im}\{s\}=$ cte) se convierte en una **circunferencia** (el mapeo $z=1/(1-sT)$ es una transformación de Möbius). Las circunferencias imagen **pasan todas por $z=0$** (imagen de $s=\infty$), y las rectas del semiplano izquierdo (rojo) quedan en el pequeño disco interior.
 
@@ -216,7 +216,7 @@ $$H\!\left(e^{j\Omega T}\right)=\sum_{k=-\infty}^{\infty}H_a\big(j(\Omega+k\Omeg
 
 > **¡OJO! Si muestreamos la respuesta impulsiva, debemos recordar los efectos del muestreo.**
 
-![Efectos del muestreo en el dominio de la frecuencia: con réplicas solapadas (aliasing) y sin solapamiento](Tema6_GrupoA_img/fig04_muestreo_aliasing.png)
+![Efectos del muestreo en el dominio de la frecuencia: con réplicas solapadas (aliasing) y sin solapamiento](fig04_muestreo_aliasing.png)
 
 La respuesta digital es la **suma de réplicas desplazadas** de la analógica:
 
@@ -237,11 +237,11 @@ La respuesta digital es la **suma de réplicas desplazadas** de la analógica:
 
 > **Si mapeamos una recta sobre una circunferencia, ¡podemos dar infinitas vueltas!**
 
-![La recta jΩ se enrolla infinitas veces sobre la circunferencia unidad con z = e^{sT}](Tema6_GrupoA_img/fig05_invarianza_infinitas_vueltas.png)
+![La recta jΩ se enrolla infinitas veces sobre la circunferencia unidad con z = e^{sT}](fig05_invarianza_infinitas_vueltas.png)
 
 Como $e^{j\Omega T}$ es periódica en $\Omega$ con periodo $\Omega_s=2\pi/T$, **cada franja horizontal de altura $2\pi/T$** del plano $s$ (por ejemplo, $-\pi/T<\Omega\le\pi/T$) se transforma en **todo** el plano $z$. El mapeo **no es biyectivo**: muchos puntos de $s$ van al mismo $z$; es el origen matemático del aliasing.
 
-![Cuadrícula del plano s (derecha) y su imagen en el plano z (izquierda) con z = e^{sT}](Tema6_GrupoA_img/fig06_invarianza_plano_completo.png)
+![Cuadrícula del plano s (derecha) y su imagen en el plano z (izquierda) con z = e^{sT}](fig06_invarianza_plano_completo.png)
 
 | Recta en el plano $s$ | Imagen en el plano $z$ |
 |---|---|
@@ -323,7 +323,7 @@ El resultado es **puramente imaginario** ($\sigma=0$): **la circunferencia unida
 
 $$\boxed{\Omega=\frac2T\tan\frac\omega2\qquad\qquad\omega=2\arctan\!\left(\frac{T\Omega}{2}\right)}$$
 
-![La tangente relaciona la frecuencia digital ω (circunferencia unidad) con la analógica Ω (eje imaginario)](Tema6_GrupoA_img/fig07_bilineal_tangente.png)
+![La tangente relaciona la frecuencia digital ω (circunferencia unidad) con la analógica Ω (eje imaginario)](fig07_bilineal_tangente.png)
 
 Cuando $\omega$ recorre $(-\pi,\pi)$ la tangente recorre toda la recta real: **la recta infinita $j\Omega$ se comprime una sola vez sobre la circunferencia** ($\Omega\to\infty$ corresponde a $\omega\to\pi$).
 
@@ -333,7 +333,7 @@ Cuando $\omega$ recorre $(-\pi,\pi)$ la tangente recorre toda la recta real: **l
 
 ### 6.5 Cómo se transforma todo el plano
 
-![Cuadrícula del plano s (derecha) y su imagen en el plano z (izquierda) con la transformación bilineal](Tema6_GrupoA_img/fig08_bilineal_plano_completo.png)
+![Cuadrícula del plano s (derecha) y su imagen en el plano z (izquierda) con la transformación bilineal](fig08_bilineal_plano_completo.png)
 
 Las rectas verticales (rojo y verde) se convierten en **circunferencias** que **no son concéntricas**, y las horizontales en **arcos de circunferencia**; **todas pasan por $z=-1$**, imagen de $s=\infty$. El semiplano izquierdo (rojo) llena el interior del círculo unidad, a diferencia del método de la derivada, que solo cubría un pequeño disco.
 
@@ -346,7 +346,7 @@ Esto genera un problema inherente a la transformación bilineal:
 - **El mapeo no es lineal.**
 - **El filtro se deforma.**
 
-![Alabeo de frecuencias (figura propia): relación entre ω y ΩT, y factor de deformación ω/(ΩT)](Tema6_GrupoA_img/fig09_bilineal_alabeo_frecuencias.png)
+![Alabeo de frecuencias (figura propia): relación entre ω y ΩT, y factor de deformación ω/(ΩT)](fig09_bilineal_alabeo_frecuencias.png)
 
 *(Figura propia, calculada con $\omega=2\arctan(T\Omega/2)$.)*
 
@@ -388,7 +388,7 @@ $$H(z)=\frac{k}{1+k}\cdot\frac{1+z^{-1}}{1-\dfrac{1-k}{1+k}z^{-1}}=0.2929\,\frac
 
 Ejemplo común 🧪: filtro analógico paso bajo de primer orden $H_a(s)=\frac{\Omega_c}{s+\Omega_c}$, $F_c=1$ kHz, $F_s=8$ kHz.
 
-![Comparación de los cuatro diseños digitales con el filtro analógico (figura propia): módulo en escala lineal y en dB](Tema6_GrupoA_img/fig10_comparacion_metodos_ejemplo.png)
+![Comparación de los cuatro diseños digitales con el filtro analógico (figura propia): módulo en escala lineal y en dB](fig10_comparacion_metodos_ejemplo.png)
 
 *(Figura propia, calculada para este ejemplo.)*
 
