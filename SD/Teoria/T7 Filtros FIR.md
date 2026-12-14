@@ -33,11 +33,6 @@ $$H(z) = \sum_{k=0}^{M-1} b_k z^{-k} = \frac{\sum_{k=0}^{M-1} b_k z^{(M-1)-k}}{z
 | **Onda sinusoidal 2** | $\omega_2 = \pi/50$ | $\theta_2 = 0$ | -1 a 1 | 0 a 100 |
 | **Suma $x_1(t) + x_2(t)$** | - | - | -2 a 2 | 0 a 100 |
 
-## Tema 7. Diseño de Filtros FIR
-### 1. Filtros FIR. Forma General
-#### 1.1. Ecuaciones fundamentales
-### 2. Filtros FIR. Fase Lineal
-
 #### 2.1. Concepto de Fase Lineal
 La **fase lineal** ocurre cuando las fases de las sinusoides se modifican proporcionalmente a su frecuencia. Esto garantiza que la forma de la señal suma se mantenga tras la transformación.
 
@@ -65,16 +60,8 @@ La **fase lineal** ocurre cuando las fases de las sinusoides se modifican propor
 | **Relación $\theta$ vs $\omega$** | Proporcional ($\theta = b - a \cdot \omega$) | No proporcional ($\theta \not\propto \omega$) |
 | **Forma de la señal suma** | Se mantiene la forma original | La forma de la señal cambia |
 
-> ⚠ (REVISAR p. 5: posible corrección «$\theta_2 := \pi/5$» -> «$\theta_2 = \pi/5$»)
-
 #### 2.2. Ejercicio T7.1
 **Enunciado:** Calcule la amplitud y fase de la respuesta en frecuencias y el retardo de grupo de un sistema con la siguiente respuesta al impulso unidad $h(n) = \delta(n) - \alpha\delta(n-1)$, con $\alpha$ real. ¿Qué ocurre con la linealidad del sistema para $\alpha=1$? ¿Y para $\alpha=-1$?
-
-## Tema 7. Diseño de Filtros FIR
-### 1. Filtros FIR. Forma General
-#### 1.1. Ecuaciones fundamentales
-### 2. Filtros FIR. Fase Lineal
-#### 2.1. Concepto de Fase Lineal
 
 | Característica | Filtro de fase no lineal | Filtro FIR de fase lineal |
 | :--- | :--- | :--- |
@@ -85,13 +72,6 @@ La **fase lineal** ocurre cuando las fases de las sinusoides se modifican propor
 
 ![Magnitud y Fase del filtro de fase no lineal](Tema7_GrupoA%20%281%29_img/p007.png)
 *Magnitud y Fase del filtro de fase no lineal (p. 7)*
-
-
-(REVISAR p. 7: posible corrección «Eje Y (der): Fase (radianes) (de 0.224 a -12.116).» -> «Eje Y (der): Fase (radianes) (de 0.224 a -12.1116).»)
-(REVISAR p. 7: posible corrección «Eje Y (der): Fase (radianes) (de -0.142 a -35.64).» -> «Eje Y (der): Fase (radianes) (de -0.142 a -35.64).»)
-(REVISAR p. 7: posible corrección «Diagrama de polos y ceros: Muestra ceros (círculos 'o') situados simétricamente respecto al círculo unitario y polos (cruces 'x') en el origen (marcado con el valor 50).» -> «Diagrama de polos y ceros: Muestra ceros (círculos 'o') situados simétricamente respecto al círculo unitario y polos (cruces 'x') en el origen (marcado con el valor 50).»)
-
-#### 2.2. Ejercicio T7.1
 
 Un filtro FIR de fase lineal implica que su **respuesta en frecuencia** tiene la forma:
 $$H(\omega) = |H(\omega)| e^{j\omega\alpha}$$
@@ -117,8 +97,6 @@ $$H(\omega) = e^{-j\omega(M-1)/2} 2 \sum_{k=0}^{\frac{M}{2}-1} h(k) \cos \left( 
 *   **Respuesta en frecuencia:**
 $$H(\omega) = e^{-j\left(\omega\frac{M-1}{2} - \frac{\pi}{2}\right)} 2 \sum_{k=0}^{\frac{M}{2}-1} h(k) \operatorname{sen} \left( \frac{\omega}{2}(M - 1 - 2k) \right)$$
 
-
-
 ##### Tipos de filtros según simetría de $h(n)$
 
 | Tipo | Simetría de $h(n)$ | Condición de $h(n)$ | Características |
@@ -128,11 +106,6 @@ $$H(\omega) = e^{-j\left(\omega\frac{M-1}{2} - \frac{\pi}{2}\right)} 2 \sum_{k=0
 
 ---
 
-## Tema 7. Diseño de Filtros FIR
-### 1. Filtros FIR. Forma General
-#### 1.1. Ecuaciones fundamentales
-#### 2. Filtros FIR. Fase Lineal
-#### 2.1. Concepto de Fase Lineal
 Un filtro FIR tiene **fase lineal** si se verifica la siguiente condición:
 $$h(n) = \pm h(M - 1 - n) \qquad n = 0, 1, \dots, M - 1$$
 
@@ -153,42 +126,28 @@ $$h(n) = -h(M - 1 - n) \rightarrow h\left(\frac{M-1}{2}\right) = 0$$
 $$H(\omega) = e^{-j\left(\omega\frac{M-1}{2} - \frac{\pi}{2}\right)} 2 \sum_{k=0}^{\frac{M-3}{2}} h(k) \operatorname{sen}\left(\omega \frac{M-1-2k}{2}\right)$$
 
 
-
-#### 2.2. Ejercicio T7.1
-*(Nota: El material no contiene la resolución de este ejercicio, solo el enunciado del T7.2 que parece referirse a los conceptos previos)*
-
 **Ejercicio T7.2:**
 En el caso de un filtro FIR:
 a. Qué condiciones debe cumplir un filtro FIR realizable para que sea lineal, describa brevemente por qué.
 b. Halle el filtro FIR para $M=5$ y respuesta impulsiva simétrica.
 c. Halle el filtro FIR para $M=4$ y respuesta impulsiva antisimétrica.
 
-## Tema 7. Diseño de Filtros FIR
-### 1. Filtros FIR. Forma General
-#### 1.1. Ecuaciones fundamentales
-### 2. Filtros FIR. Fase Lineal
-#### 2.1. Concepto de Fase Lineal
 * **Propiedad de los ceros**: Los ceros de un filtro FIR de fase lineal aparecen en pares recíprocos:
 $$(z, z^*) \implies \left(\frac{1}{z}, \frac{1}{z^*}\right)$$
 * **Relación matemática**: Los filtros FIR de fase lineal verifican que:
 $$z^{M-1}H(z) = \pm H(z^{-1})$$
 * **Implicación**: Ambos polinomios (en $z$ y $1/z$) tienen las mismas raíces.
 
-#### 2.2. Ejercicio T7.1
-# Diseño de Filtros FIR
+## Diseño de Filtros FIR
 * Diseño por ventanas.
 * Diseño mediante muestreo en frecuencias.
 * Otros: diseño de rizado óptimo/constante.
 
-# Diseño mediante ventanas
+## Diseño mediante ventanas
 * Diseño intuitivo con el siguiente procedimiento:
     * Escoger un **filtro óptimo** que cumpla con nuestras necesidades (paso bajo, paso alto, paso banda, etc.).
     * Recortar su respuesta impulsiva mediante la aplicación de una ventana $\rightarrow$ lóbulos en frecuencia.
     * Aplicar un retardo a fin de obtener los coeficientes de un filtro causal.
-
-# Diseño de Filtros FIR
-
-## Diseño mediante ventanas
 
 ### 1. Concepto de diseño
 La respuesta del filtro diseñado se obtiene mediante la convolución de la respuesta impulsiva ideal con una ventana, lo que se expresa matemáticamente como:
@@ -222,9 +181,6 @@ Las ventanas se definen para el intervalo $0 \le n \le M-1$.
 | **Hamming** | $0,54 - 0,46 \cos \frac{2\pi n}{M-1}$ | $8\pi/M$ | $-32$ |
 | **Hanning** | $\frac{1}{2} \left( 1 - \cos \frac{2\pi n}{M-1} \right)$ | $8\pi/M$ | $-43$ |
 
-## Diseño mediante ventanas
-
-### 1. Concepto de diseño
 Gráficamente, las ventanas se representan en el dominio del tiempo y de la frecuencia.
 
 ![Gráficas de comparación de ventanas: Rectangular, Hanning, Hamming y Bartlett en el dominio del tiempo y la frecuencia.](Tema7_GrupoA%20%281%29_img/p019.png)
@@ -254,20 +210,13 @@ Dependiendo del tipo de simetría y de longitud (par o impar) se obtienen distin
 | **Tipo III** | $M$ impar y $h(n)$ antisimétrica | $e^{-j \frac{2\pi k}{M} (\frac{M-1}{2})} \left[ \sum_{r=0}^{\frac{M-3}{2}} 2jh(r) \operatorname{sen}\left(\frac{2\pi k}{M} \left(\frac{M-1}{2} - r\right)\right) \right]$ |
 | **Tipo IV** | $M$ par y $h(n)$ antisimétrica | $e^{-j \frac{2\pi k}{M} (\frac{M-1}{2})} \left[ \sum_{r=0}^{\frac{M}{2}-1} 2jh(r) \operatorname{sen}\left(\frac{2\pi k}{M} \left(\frac{M-1}{2} - r\right)\right) \right]$ |
 
-## Diseño mediante ventanas
-### 2. Diseño por muestreo en frecuencia
-
-#### 2.1. Tipos de filtros según simetría de $h(n)$ y longitud $M$
-
 * **Consecuencias del diseño mediante muestreo en frecuencia:**
     * El diseño asegura que la respuesta en $H(k) = H(\omega)|_{\omega = \frac{2\pi k}{M}}$ va a ser exactamente la que hemos establecido.
     * **No asegura** lo que ocurre en el resto de puntos.
 
 ---
 
-# Ejercicio
-
-#### 2.2. Ejercicio T7.1
+## Ejercicio
 
 **Enunciado:**
 La relación entre la entrada y la salida de un filtro FIR es la siguiente:
@@ -330,29 +279,3 @@ Si un filtro FIR tiene ceros en $z = 0.5e^{j\pi/4}$, ¿dónde se encuentran sus 
 **Relación entre conceptos**
 ¿Cómo afecta la aplicación de una ventana al diseño de un filtro FIR ideal?
 <details><summary>Respuesta</summary>La aplicación de una ventana mediante la convolución de la respuesta impulsiva ideal con la ventana $w(n)$ permite obtener un filtro de fase lineal (si la respuesta ideal es simétrica) y determina las características de transición y rizado del filtro resultante.</details>
-
-## Posibles erratas del material
-
-Sugerencias del modelo, compruébalas:
-
-* Página 4: Dice que la relación matemática es $\theta = \omega \cdot 5$. Sin embargo, para la segunda sinusoide $\omega_2 = \pi/50$ y $\theta_2 = \pi/10$, la relación sería $\theta_2 = \omega_2 \cdot 5$, pero para la primera $\omega_1 = \pi/25$ y $\theta_1 = \pi/5$, la relación es $\theta_1 = \omega_1 \cdot 5$. Aunque la relación es consistente entre ambas, el texto dice "Si modificamos las fases de las sinusoides proporcionalmente a su frecuencia", lo cual es coherente, pero la expresión $(\theta = \omega \cdot 5)$ es una simplificación que solo se cumple para esos valores específicos. (REVISAR p. 4).
-* Página 5: En la Gráfica 2, el parámetro se indica como $\theta_2 = \pi/5$, mientras que en la Gráfica 1 es $\theta_1 = \pi/5$. Esto implica que $\theta_1 = \theta_2$, por lo que la fase no es proporcional a la frecuencia ($\theta \not\propto \omega$), lo cual es coherente con el texto, pero contradice la estructura de la página 4 donde se usaba una constante de proporcionalidad. (REVISAR p. 5).
-
-* Página 9, en la descripción de la , la descripción del eje horizontal ($n$ de -1 a 4) es inconsistente con la definición de la secuencia simétrica para $M$ par donde los índices de la suma van de $k=0$ a $\frac{M}{2}-1$. Si el eje horizontal comienza en $n=-1$, no se ajusta a la definición de la suma de la respuesta al impulso $h(k)$ que parte de $k=0$. Se debe comprobar el rango de los índices $n$ en la gráfica.
-
-* Página 9, en la descripción de la , la descripción de la secuencia es inconsistente con la definición de antisimetría $h(n) = -h(M - 1 - n)$ para $M$ par. Si la secuencia es antisimétrica y $M$ es par, el número de elementos es par, pero la descripción de los valores en $n=0, 1, 2, 3$ sugiere una longitud de 4 elementos, lo cual es consistente, pero la transición de signos debe ser revisada para asegurar que se cumple la condición de antisimetría respecto al centro de la secuencia. Se debe comprobar la correspondencia entre los valores de la gráfica y la condición $h(n) = -h(M - 1 - n)$.
-
-* Página 10, en la sección de Tipo I: La fórmula de $H(\omega)$ utiliza el índice de sumatoria hasta $\frac{M-3}{2}$, pero la gráfica de la FIGURA:10 indica que para un filtro con $M$ impar (donde $M=5$ según los valores mostrados $h(0)$ a $h(4)$), el centro es $n=2$. Sin embargo, la fórmula de la respuesta al impulso $h(n) = h(M-1-n)$ para $M=5$ daría $h(n) = h(4-n)$, lo cual es consistente, pero la expresión de la sumatoria en $H(\omega)$ debe ser verificada con el término central $h(\frac{M-1}{2})$ para asegurar que no se duplique el valor central o se omita.
-* Página 10, en la sección de Tipo III: La gráfica de la FIGURA:10 muestra valores antisimétricos respecto a $n=2$ (ej. $h(1) \approx -0.5$ y $h(3) \approx 0.5$), pero el texto dice "M impar" y la gráfica muestra valores para $n=0, 1, 2, 3, 4$ (5 muestras), lo cual es consistente con $M=5$. Sin embargo, la fórmula de $H(\omega)$ para el caso antisimétrico incluye un término de fase $e^{-j(\omega\frac{M-1}{2} - \frac{\pi}{2})}$, lo cual debe comprobarse frente a la definición estándar de fase lineal para filtros antisimétricos.
-* Página 11, Ejercicio T7.2, inciso c: El enunciado pide hallar el filtro para $M=4$ y respuesta impulsiva antisimétrica. Según la teoría de la página 10, los filtros antisimétricos (Tipo III) requieren que $M$ sea impar para que el término central sea cero ($h(\frac{M-1}{2}) = 0$). Si $M=4$ (par), la condición de antisimetría $h(n) = -h(M-1-n)$ implicaría que no hay un término central único, lo que podría entrar en conflicto con la definición de Tipo III presentada. (REVISAR p. 10 y 11).
-* Página 12, FIGURA:12: La descripción indica que el eje horizontal tiene un punto marcado como $M$, pero en la definición de la página 10 y 12, los índices de $n$ van de $0$ a $M-1$. (REVISAR p. 12).
-
-* Página 17, en la tabla de tipos de filtro, la respuesta impulsiva ideal $h_D(n)$ para el filtro de Paso alto es $-2f_c \frac{\sin(n\omega_c)}{n\omega_c}$ para $n \neq 0$ y $1 - 2f_c$ para $n=0$; sin embargo, la expresión para $n \neq 0$ es el negativo de la del filtro de Paso bajo, lo cual es coherente, pero el valor de $h_D(0)$ para el Paso alto ($1 - 2f_c$) no sigue la lógica de la suma de componentes si se considera como un filtro de paso alto ideal (que debería ser $1 - h_{paso\_bajo}(n)$), lo que podría implicar una inconsistencia en la definición de los términos $f_c$ o la normalización. Se debe comprobar la definición de $h_D(0)$ para el filtro de Paso alto.
-* Página 17, en la tabla de tipos de filtro, el valor de $h_D(0)$ para el filtro de Rechazo banda es $1 - 2(f_2 - f_1)$; si el filtro de Rechazo banda es la resta de dos filtros de Paso bajo (como indica la fórmula de $h_D(n)$), el valor en $n=0$ debería ser $2f_2 - 2f_1$ (o $2(f_2 - f_1)$), pero el texto indica $1 - 2(f_2 - f_1)$. Se debe comprobar si el filtro de Rechazo banda se define como la resta de los filtros de Paso bajo o como el complemento de un filtro de Paso banda.
-
-* Página 21, Tabla de tipos de filtros (Tipo II y Tipo IV), la expresión analítica de $H(k)$ para el Tipo II incluye el término $e^{-j \frac{2\pi k}{M} (\frac{M-1}{2})}$ y el sumatorio comienza en $r=0$ hasta $\frac{M}{2}-1$, mientras que el Tipo IV tiene la misma estructura de sumatorio pero con el término $2jh(r) \operatorname{sen}(\dots)$; sin embargo, la expresión del Tipo II no incluye el término de la componente central $h(\frac{M-1}{2})$ que sí aparece en el Tipo I, lo cual es coherente con la simetría, pero la estructura de los límites de los sumatorios y la ausencia de un término central en el Tipo II (donde $M$ es par) debe ser contrastada con la definición de la sumatoria para asegurar que no se esté omitiendo el valor central en la reconstrucción de la señal simétrica.
-* Página 21, Tabla de tipos de filtros (Tipo II y Tipo IV), la expresión analítica de $H(k)$ para el Tipo II y Tipo IV utiliza el factor de fase $e^{-j \frac{2\pi k}{M} (\frac{M-1}{2})}$. Si $M$ es par (como indica la tabla para ambos tipos), el término $\frac{M-1}{2}$ resultará en un valor semientero, lo cual es matemáticamente inconsistente con la definición estándar de la fase para filtros simétricos/antisimétricos en muestras enteras. Habría que comprobar si el exponente debería ser $\frac{M-1}{2}$ o si la definición de la fase para $M$ par requiere un ajuste.
-
-## Revisar a mano
-
-Números que no aparecen en el PDF (pueden ser cálculos o errores): 1.1, 12.1116, 2.1, 2.2
