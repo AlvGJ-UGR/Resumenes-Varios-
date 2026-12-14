@@ -1,4 +1,4 @@
-# Tema7_GrupoA (1)
+# T7 Filtros FIR
 
 ## Tema 7. Diseño de Filtros FIR
 
