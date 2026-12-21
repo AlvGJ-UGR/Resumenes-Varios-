@@ -741,6 +741,11 @@ body.auto .page,body.auto.noside .page{justify-content:center}
 
 @media(max-width:640px){.pdfbar select{max-width:100%;flex-basis:100%;order:5}}
 
+.exchips,.exlinks{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;color:var(--tx2);font-size:.9em}.exlinks:empty{display:none}
+.exchips .ic{width:16px;height:16px}.exchips a.bd,.exlinks a.bd,.dr-m a.bd{text-decoration:none}
+a.tm-row{color:inherit;text-decoration:none}a.tm-row:hover b{color:var(--blue)}
+#exbar{display:inline-flex;gap:8px}
+
 </style>
 </head>
 <body>
@@ -877,7 +882,7 @@ const typing = () => /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && 
 
 /* ---------- Almacenamiento local (con copia en memoria si el navegador lo bloquea) ---------- */
 const mem = {};
-const SYNC_SKIP = new Set(['rv-tree-v1', 'rv-meta', 'rv-sync', 'rv-theme', 'rv-noside', 'rv-pos', 'rv-fs', 'rv-mw', 'rv-pomo', 'rv-full', 'rv-ff', 'rv-autohide']);
+const SYNC_SKIP = new Set(['rv-tree-v1', 'rv-meta', 'rv-sync', 'rv-theme', 'rv-noside', 'rv-pos', 'rv-fs', 'rv-mw', 'rv-pomo', 'rv-full', 'rv-ff', 'rv-autohide', 'rv-ntf', 'rv-ntft', 'rv-bell', 'rv-dev']);
 const stamp = k => { if (SYNC_SKIP.has(k)) return; try { const m = JSON.parse(localStorage.getItem('rv-meta') || '{}'); m[k] = Date.now(); localStorage.setItem('rv-meta', JSON.stringify(m)); } catch {} if (typeof syncSoon === 'function') syncSoon(); };
 const store = {
   // Si lo guardado no tiene la forma esperada (p. ej. un objeto donde se espera una lista), se usa el valor por defecto
@@ -1172,8 +1177,9 @@ function setSubjects(list) {
   }
 }
 function build(paths) {
-  const map = new Map(); S.exams = new Map();
+  const map = new Map(); S.exams = new Map(); S.exMeta = [];
   for (const p of paths) {
+    if (examMetaOf(p)) { S.exMeta.push(p); continue; }
     const ex = examOf(p); if (ex) { if (!S.exams.has(ex.subj)) S.exams.set(ex.subj, []); S.exams.get(ex.subj).push(ex); continue; }
     if (!/\.(md|markdown)$/i.test(p)) continue;
     const parts = p.split('/');
@@ -2352,6 +2358,8 @@ function helpView() {
     ${code(F + 'flashcards\n¿Qué garantiza Paxos? :: Acuerdo entre nodos aunque fallen algunos.\n¿Derivada de $x^2$? :: $2x$\n' + F)}</section>
     <section class="pnl help"><h3 class="lh nm">4 · Autoevaluación</h3><p>Preguntas separadas por una línea en blanco; marca la correcta con <code>[x]</code>:</p>
     ${code(F + 'quiz\n¿Cuántos nodos tolera fallar Paxos con 5 nodos?\n- [ ] 1\n- [x] 2\n- [ ] 3\nExplicación: necesita mayoría, es decir 3 de 5.\n\n¿Otra pregunta?\n- [x] Sí\n- [ ] No\n' + F)}</section>
+    <section class="pnl help"><h3 class="lh nm">6 · Exámenes en PDF</h3><p>Sube los PDFs a <code>ASIGNATURA/Examenes/</code> (admite subcarpetas por año). Se abren aquí dentro, con botones para pasar al anterior o siguiente, y puedes marcarlos como hechos y anotar la nota. Para saber qué temas cae en cada uno, crea <code>Examenes/temas.txt</code>:</p>
+    ${code('Final_enero_2023.pdf: 1, 2, Redes\nParcial_2022.pdf: T1')}</section>
     <section class="pnl help"><h3 class="lh nm">5 · Avisos y diagramas</h3>${code('> [!NOTE]\n> Una nota destacada. También [!TIP], [!IMPORTANT], [!WARNING] y [!CAUTION].\n\n' + F + 'mermaid\ngraph TD; A-->B; B-->C;\n' + F)}</section>
     <section class="pnl help"><h3 class="lh nm">6 · Buscador</h3><p>Escribe palabras sueltas o combina filtros:</p>
     ${code('paxos asignatura:SD tag:consenso\ntipo:teoria dif:2 estado:repasar\nfav:\nf:x^2+y^2     (busca fórmulas)\n∑  \\int  \\frac{a}{b}')}
@@ -2598,6 +2606,12 @@ async function syncNow(manual) {
         if (all.length !== rv.length) { out.data[k] = all; out.meta[k] = Date.now(); pushed = true; }
         meta[k] = Date.now(); continue;
       }
+      if (SMART[k] && lv && rv && typeof lv === 'object' && typeof rv === 'object') {
+        const mg = SMART[k](lv, rv), ms = JSON.stringify(mg);
+        if (ms !== JSON.stringify(lv)) { try { localStorage.setItem(k, ms); } catch {} mem[k] = mg; pulled++; }
+        if (ms !== JSON.stringify(rv)) { out.data[k] = mg; out.meta[k] = Date.now(); pushed = true; }
+        meta[k] = Date.now(); continue;
+      }
       if (rv !== undefined && rt > lt) { try { localStorage.setItem(k, JSON.stringify(rv)); } catch {} mem[k] = rv; meta[k] = rt; pulled++; }
       else if (lv !== undefined && (rv === undefined || lt > rt || JSON.stringify(lv) !== JSON.stringify(rv))) { out.data[k] = lv; out.meta[k] = lt || Date.now(); meta[k] = out.meta[k]; pushed = true; }
     }
@@ -2830,7 +2844,7 @@ function afterDoc(f) {
   if (getNotes()[f.path] || (getHl()[f.path] || []).length) sec.open = true;
   sec.innerHTML = `<summary>${ico('pen')} <span>Mis notas y subrayados</span></summary><label class="sr" for="noteTa">Notas personales de este resumen</label><textarea id="noteTa" rows="4" placeholder="Notas personales sobre este resumen…"></textarea><div class="muted" id="noteSt" aria-live="polite"></div><div id="hlList"></div>`;
   md.insertAdjacentElement('afterend', sec);
-  paintNotes(f); applyHl(f);
+  paintNotes(f); applyHl(f); if (typeof examChips === 'function') examChips(f);
   let t; const ta = $('#noteTa');
   ta.addEventListener('input', () => {
     clearTimeout(t); $('#noteSt').textContent = 'Guardando…';
@@ -3253,13 +3267,12 @@ let lastAct = Date.now();
 function ctxSubj() { if (SESS && SESS.q[0]) return SESS.q[0].subj; if (QZ && QZ.qs[QZ.i]) return QZ.qs[QZ.i].subj; if (S.view === 'doc' && S.cur) return S.cur.subj; return ''; }
 setInterval(() => {
   if (document.hidden || Date.now() - lastAct > 120000) return; const s = ctxSubj(); if (!s) return;
-  const t = store.get('rv-time', {}), d = today(); t[d] = t[d] || {}; t[d][s] = +((t[d][s] || 0) + 0.5).toFixed(1);
-  Object.keys(t).sort().slice(0, -60).forEach(k => delete t[k]); store.set('rv-time', t);
+  tmAdd(s, 0.5);
 }, 30000);
 const fmtMin = m => m >= 60 ? `${Math.floor(m / 60)} h ${Math.round(m % 60)} min` : `${Math.round(m)} min`;
 function timePanel() {
   const t = store.get('rv-time', {}), tot = {}, d0 = addDays(today(), -6); let all = 0, td = 0;
-  for (const [d, o] of Object.entries(t)) for (const [s, m] of Object.entries(o)) { if (d >= d0) { tot[s] = (tot[s] || 0) + m; all += m; } if (d === today()) td += m; }
+  for (const [d, o] of Object.entries(t)) for (const [s, mm] of Object.entries(o)) { const m = tmSum(mm); if (d >= d0) { tot[s] = (tot[s] || 0) + m; all += m; } if (d === today()) td += m; }
   const rows = Object.entries(tot).sort((a, b) => b[1] - a[1]), mx = rows.length ? rows[0][1] : 1;
   return `<section class="pnl tm"><h3>Tiempo de estudio · últimos 7 días</h3>${rows.length ? `<p class="muted">Hoy ${fmtMin(td)} · semana ${fmtMin(all)} (solo cuenta cuando estás activo)</p>${rows.map(([s, m]) => `<div class="tm-row"><b>${esc(s)}</b><span class="tm-bar"><i style="width:${Math.round(m / mx * 100)}%"></i></span><span>${fmtMin(m)}</span></div>`).join('')}` : '<p class="muted">Empieza a leer o repasar y aquí verás cuánto dedicas a cada asignatura.</p>'}</section>`;
 }
@@ -3294,7 +3307,7 @@ function hoyView() {
   if (needIdx('hoy', 'Sesión de hoy')) return;
   S.view = 'tool:hoy';
   const dc = dueCards().length, nf = failCards().length, revs = dueReviews(), tk = openTasks(), ex = nextExam(), w = weakStats().slice(0, 3);
-  const t = store.get('rv-time', {})[today()] || {}, mins = Object.values(t).reduce((a, b) => a + b, 0), goal = flag('rv-bell', false);
+  const t = store.get('rv-time', {})[today()] || {}, mins = Object.values(t).reduce((a, b) => a + tmSum(b), 0), goal = flag('rv-bell', false);
   const line = (n, label, href) => n ? `<a class="dr" href="${href}"><span class="dr-a"><span class="dr-t">${n} ${label}</span></span>${ico('chev')}</a>` : '';
   V(`<h1 class="ph">${ico('bolt')} Sesión de hoy</h1><p class="sub">Todo lo pendiente en un sitio. Hoy llevas ${fmtMin(mins)} de estudio.</p>
     <div class="dh-act"><button class="btn pri lg" data-act="today-start" ${dc ? '' : 'disabled'}>${ico('play')} Empezar (${Math.min(40, dc)} tarjetas${nf ? ', fallos primero' : ''})</button>${nf ? `<button class="btn" data-act="fallos-start">${ico('repeat')} Mis fallos (${nf})</button>` : ''}</div>
@@ -3343,6 +3356,8 @@ ACT['cheat-pdf'] = async () => {
 Object.assign(TOOLVIEWS, { hoy: hoyView, debiles: debilesView, glosario: glosarioView });
 
 /* ============ Exámenes en PDF: carpeta «Examenes» dentro de cada asignatura ============ */
+const examFolder = n => /^(examenes|examen|exams?)$/.test(norm(n));
+function examMetaOf(p) { const q = p.split('/'); return q.length >= 3 && !q[0].startsWith('.') && examFolder(q[1]) && /^temas\.txt$/i.test(q[q.length - 1]) && q.length === 3; }
 function examOf(p) {
   if (!/\.pdf$/i.test(p)) return null; const parts = p.split('/');
   if (parts.length < 3 || parts[0].startsWith('.') || !/^(examenes|examen|exams?)$/.test(norm(parts[1]))) return null;
@@ -3353,30 +3368,32 @@ const examSort = (a, b) => cmp(b.sub, a.sub) || (b.year || '').localeCompare(a.y
 const examView_ = x => `${REPO}/blob/${CFG.branch}/${encPath(x.path)}`, examGet_ = x => `${REPO}/raw/${CFG.branch}/${encPath(x.path)}`;
 const examOpen = x => toolUrl('archivo', 'f=' + encodeURIComponent(x.path));
 const examUpload = k => `${REPO}/upload/${CFG.branch}/${encodeURIComponent(k)}/Examenes`;
-const examRow = (x, showSubj) => `<div class="dr"><span class="dr-a"><span class="dr-t">${ico('pdf')} ${esc(x.title)}</span><span class="dr-m">${showSubj ? `<span class="bd sb">${esc(x.subj)}</span>` : ''}${x.sub ? `<span class="bd">${esc(x.sub)}</span>` : ''}${x.year && x.year !== x.sub ? `<span class="bd">${x.year}</span>` : ''}</span></span><a class="btn sm pri" href="${examOpen(x)}">Ver</a><a class="btn sm" href="${examGet_(x)}" download rel="noopener">Descargar</a></div>`;
+const examRow = (x, showSubj) => `<div class="dr"><span class="dr-a"><span class="dr-t">${ico('pdf')} ${esc(x.title)}</span><span class="dr-m">${showSubj ? `<span class="bd sb">${esc(x.subj)}</span>` : ''}${x.sub ? `<span class="bd">${esc(x.sub)}</span>` : ''}${x.year && x.year !== x.sub ? `<span class="bd">${x.year}</span>` : ''}${exBadges(x)}</span></span><a class="btn sm pri" href="${examOpen(x)}">Ver</a><a class="btn sm" href="${examGet_(x)}" download rel="noopener">Descargar</a></div>`;
 function examSection(k) {
   const l = (S.exams && S.exams.get(k) || []).slice().sort(examSort), m = new Map();
   l.forEach(x => { if (!m.has(x.sub)) m.set(x.sub, []); m.get(x.sub).push(x); });
   const up = `<a class="btn sm" href="${examUpload(k)}" target="_blank" rel="noopener">${ico('upload')} Añadir PDF</a>`;
   if (!l.length) return `<h3 class="lh">Exámenes</h3><p class="muted">Aún no hay exámenes. Sube PDFs a la carpeta <code>${esc(k)}/Examenes/</code> del repositorio. ${up}</p>`;
-  return `<h3 class="lh">Exámenes (${l.length}) ${up}</h3>` + [...m].map(([sub, xs]) => `${sub ? `<p class="muted fsec">${esc(sub)}</p>` : ''}<div class="dl">${xs.map(x => examRow(x, false)).join('')}</div>`).join('');
+  const nd = l.filter(x => exOf(x.path).done).length;
+  return `<h3 class="lh">Exámenes (${l.length}${nd ? ' · ' + nd + ' hechos' : ''}) ${up}</h3>${topTemas(k)}` + [...m].map(([sub, xs]) => `${sub ? `<p class="muted fsec">${esc(sub)}</p>` : ''}<div class="dl">${xs.map(x => examRow(x, false)).join('')}</div>`).join('');
 }
-UI.ex = { q: '', subj: '' };
+UI.ex = { q: '', subj: '', st: '' };
 function examList() {
   const F = UI.ex, box = $('#exl'); if (!box) return; const nq = norm(F.q);
-  const l = [...(S.exams || new Map()).values()].flat().filter(x => (!F.subj || x.subj === F.subj) && (!nq || norm(x.title + ' ' + x.sub + ' ' + x.subj).includes(nq))).sort((a, b) => cmp(a.subj, b.subj) || examSort(a, b));
-  box.innerHTML = `<p class="count">${plural(l.length, 'examen', 'exámenes')}</p>` + (l.length ? `<div class="dl">${l.map(x => examRow(x, true)).join('')}</div>` : emptyBox('pdf', 'No hay exámenes.', 'Crea una carpeta <code>Examenes</code> dentro de cada asignatura y sube ahí los PDFs.'));
+  const l = [...(S.exams || new Map()).values()].flat().filter(x => (!F.subj || x.subj === F.subj) && (!F.st || (F.st === 'done') === !!exOf(x.path).done) && (!nq || norm(x.title + ' ' + x.sub + ' ' + x.subj).includes(nq))).sort((a, b) => cmp(a.subj, b.subj) || examSort(a, b));
+  const nd = l.filter(x => exOf(x.path).done).length;
+  box.innerHTML = topTemas(F.subj) + `<p class="count">${plural(l.length, 'examen', 'exámenes')}${nd && !F.st ? ' · ' + nd + ' hechos' : ''}</p>` + (l.length ? `<div class="dl">${l.map(x => examRow(x, true)).join('')}</div>` : emptyBox('pdf', 'No hay exámenes.', 'Crea una carpeta <code>Examenes</code> dentro de cada asignatura y sube ahí los PDFs.'));
 }
 function archivoView(q) {
   const f = q && q.get && q.get('f'), x = f && [...S.exams.values()].flat().find(e => e.path === f);
   if (x) return pdfViewer(x);
   S.view = 'tool:archivo'; S.cur = null; document.title = `Exámenes anteriores · ${CFG.titulo}`; const F = UI.ex;
   V(`<h1 class="ph">${ico('pdf')} Exámenes anteriores</h1><p class="sub">PDFs de la carpeta <code>Examenes</code> de cada asignatura. Para añadir uno, súbelo al repositorio y aparece aquí solo.</p>
-    <div class="pnl libf"><label class="sel grow"><span>Buscar</span><input type="search" class="inp" data-ex="q" value="${esc(F.q)}" placeholder="Año, convocatoria…"></label><label class="sel"><span>Asignatura</span><select data-ex="subj">${optHtml(subjOptions(), F.subj)}</select></label></div><div id="exl"></div>`);
+    <div class="pnl libf"><label class="sel grow"><span>Buscar</span><input type="search" class="inp" data-ex="q" value="${esc(F.q)}" placeholder="Año, convocatoria…"></label><label class="sel"><span>Asignatura</span><select data-ex="subj">${optHtml(subjOptions(), F.subj)}</select></label><label class="sel"><span>Estado</span><select data-ex="st">${optHtml([['', 'Todos'], ['todo', 'Pendientes'], ['done', 'Hechos']], F.st)}</select></label></div><div id="exl"></div>`);
   examList();
 }
 document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.ex; if (k && S.view === 'tool:archivo') { UI.ex[k] = e.target.value; examList(); } });
-document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.ex; if (k === 'subj' && S.view === 'tool:archivo') { UI.ex.subj = e.target.value; examList(); } });
+document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.ex; if ((k === 'subj' || k === 'st') && S.view === 'tool:archivo') { UI.ex[k] = e.target.value; examList(); } });
 TOOLVIEWS.archivo = archivoView;
 
 /* ---- Visor de PDF integrado (pdf.js) ---- */
@@ -3414,7 +3431,7 @@ async function showPdf(x) {
     box.innerHTML = ''; const n = $('#pdfn'); if (n) n.textContent = plural(doc.numPages, 'página', 'páginas');
     pdfIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !e.target._r) { e.target._r = 1; drawPdfPage(doc, e.target, dpr, tok); } }), { rootMargin: '800px 0px' });
     for (let i = 1; i <= doc.numPages; i++) { const d = document.createElement('div'); d.className = 'pdfpg'; d.dataset.i = i; d.style.width = W + 'px'; d.style.height = Math.round(v1.height * W / v1.width) + 'px'; box.append(d); pdfIO.observe(d); }
-    const nx = pdfNeighbors(x).next; if (nx) getPdfData(nx.path).catch(() => {});
+    pdfResume(x, box); const nx = pdfNeighbors(x).next; if (nx) getPdfData(nx.path).catch(() => {});
   } catch (e) { if (tok === pdfTok) box.innerHTML = `<div class="empty"><b>No se pudo abrir el PDF.</b><span>${esc(e.message || e)} · <a href="${examView_(x)}" target="_blank" rel="noopener">Abrir en GitHub ↗</a></span></div>`; }
 }
 function pdfNeighbors(x) {
@@ -3428,10 +3445,10 @@ function pdfViewer(x) {
     <a class="btn sm${nb.prev ? '' : ' off'}" ${nb.prev ? `href="${examOpen(nb.prev)}"` : 'aria-disabled="true"'} title="Anterior ( [ )">←</a>
     <select data-ex="goto" aria-label="Elegir examen">${nb.list.map(e => `<option value="${esc(e.path)}"${e.path === x.path ? ' selected' : ''}>${esc(lab(e))}</option>`).join('')}</select>
     <a class="btn sm${nb.next ? '' : ' off'}" ${nb.next ? `href="${examOpen(nb.next)}"` : 'aria-disabled="true"'} title="Siguiente ( ] )">→</a>
-    <span class="grow"></span><span class="muted" id="pdfn"></span>
+    <span class="grow"></span><span class="muted" id="pdfn"></span><span id="exbar">${exBar(x)}</span>
     <button class="btn sm" data-act="pdf-zoom" data-d="-0.25" aria-label="Alejar">−</button><button class="btn sm" data-act="pdf-zoom" data-d="0.25" aria-label="Acercar">+</button>
     <a class="btn sm" href="${examGet_(x)}" download rel="noopener">${ico('download')}</a><a class="btn sm" href="${examView_(x)}" target="_blank" rel="noopener" title="Abrir en GitHub">GitHub ↗</a></div>
-    <h1 class="ph pdft">${esc(x.title)}</h1><div id="pdfp" class="pdfp"></div>`, 'pdfv');
+    <h1 class="ph pdft">${esc(x.title)}</h1><p class="exlinks" id="pdfch">${temaChips(x)}</p><div id="pdfp" class="pdfp"></div>`, 'pdfv');
   window.scrollTo(0, 0); showPdf(x);
 }
 ACT['pdf-zoom'] = el => { UI.ex.z = Math.max(.75, Math.min(2.5, (UI.ex.z || 1) + +el.dataset.d)); const x = [...S.exams.values()].flat().find(e => e.path === UI.ex.cur); if (x) showPdf(x); };
@@ -3443,6 +3460,108 @@ document.addEventListener('keydown', e => {
 });
 addEventListener('resize', debounce(() => { if (S.view === 'tool:archivo' && $('#pdfp')) { const x = [...S.exams.values()].flat().find(y => y.path === UI.ex.cur); if (x && Math.abs((pdfLastW || 0) - $('#pdfp').clientWidth) > 40) { pdfLastW = $('#pdfp').clientWidth; showPdf(x); } } }, 300));
 let pdfLastW = 0;
+
+/* ============ Progreso en exámenes, temas que caen, fusión de datos entre dispositivos ============ */
+/* ---- Tiempo por dispositivo (para poder sumar al sincronizar) ---- */
+const DEV = (() => { let d = ''; try { d = localStorage.getItem('rv-dev') || ''; if (!d) { d = uid(); localStorage.setItem('rv-dev', d); } } catch { d = 'x'; } return d; })();
+const tmSum = v => typeof v === 'number' ? v : Object.values(v || {}).reduce((a, b) => a + (+b || 0), 0);
+function tmAdd(s, m) {
+  const t = store.get('rv-time', {}), d = today(); t[d] = t[d] || {}; let v = t[d][s];
+  if (typeof v === 'number') v = { _: v }; v = v || {}; v[DEV] = +((v[DEV] || 0) + m).toFixed(1); t[d][s] = v;
+  Object.keys(t).sort().slice(0, -60).forEach(k => delete t[k]); store.set('rv-time', t);
+}
+
+/* ---- Fusión inteligente al sincronizar (en vez de «gana el último») ---- */
+const SMART = {
+  'rv-time': (a, b) => { const o = {}; for (const src of [a, b]) for (const [d, m] of Object.entries(src)) { o[d] = o[d] || {}; for (const [s, v] of Object.entries(m)) { const cur = o[d][s], nv = typeof v === 'number' ? { _: v } : { ...v }; o[d][s] = cur ? Object.fromEntries([...new Set([...Object.keys(cur), ...Object.keys(nv)])].map(k => [k, Math.max(cur[k] || 0, nv[k] || 0)])) : nv; } } return o; },
+  'rv-qmiss': (a, b) => { const o = { ...a }; for (const [k, v] of Object.entries(b)) o[k] = Math.max(o[k] || 0, v); return o; },
+  'rv-exs': (a, b) => { const o = { ...a }; for (const [k, v] of Object.entries(b)) if (!o[k] || (v.ts || 0) > (o[k].ts || 0)) o[k] = v; return o; },
+  'rv-srs': (a, b) => { const o = { ...a }; for (const [k, v] of Object.entries(b)) { const l = o[k]; if (!l || String(v.last || '') > String(l.last || '') || (v.last === l.last && (v.reps || 0) > (l.reps || 0))) o[k] = v; } return o; },
+  'rv-notes': (a, b) => { const o = { ...a }; for (const [k, v] of Object.entries(b)) if (!o[k] || (v.u || 0) > (o[k].u || 0)) o[k] = v; return o; }
+};
+
+/* ---- Estado de cada examen: hecho, nota, última página ---- */
+const exState = () => store.get('rv-exs', {});
+const exOf = p => exState()[p] || {};
+function setEx(p, patch) { const m = exState(); m[p] = { ...(m[p] || {}), ...patch, ts: Date.now() }; store.set('rv-exs', m); }
+const fmtGrade = g => String(g).replace('.', ',');
+function exBadges(x) {
+  const s = exOf(x.path);
+  return (s.done ? `<span class="bd ok">✓ Hecho${s.grade !== undefined && s.grade !== '' ? ' · ' + esc(fmtGrade(s.grade)) : ''}</span>` : '') + temaChips(x);
+}
+function exBar(x) {
+  const s = exOf(x.path);
+  return `<button class="btn sm${s.done ? ' pri' : ''}" data-act="ex-done" aria-pressed="${!!s.done}">${s.done ? '✓ Hecho' : 'Marcar hecho'}</button><button class="btn sm" data-act="ex-grade" title="Anotar nota">${s.grade !== undefined && s.grade !== '' ? 'Nota ' + esc(fmtGrade(s.grade)) : 'Nota'}</button>`;
+}
+const curExam = () => [...S.exams.values()].flat().find(e => e.path === UI.ex.cur);
+function paintExBar() { const b = $('#exbar'), x = curExam(); if (b && x) b.innerHTML = exBar(x); }
+ACT['ex-done'] = () => {
+  const x = curExam(); if (!x) return; const s = exOf(x.path);
+  setEx(x.path, { done: !s.done }); paintExBar();
+  if (!s.done) toast('Examen marcado como hecho');
+};
+ACT['ex-grade'] = () => {
+  const x = curExam(); if (!x) return; const s = exOf(x.path);
+  formModal({
+    title: 'Nota del examen', submit: 'Guardar', text: esc(x.title),
+    fields: [{ name: 'g', label: 'Nota (por ejemplo 6,5). Déjalo vacío para borrarla', type: 'text', value: s.grade !== undefined ? fmtGrade(s.grade) : '' }],
+    onSubmit: v => { const t = String(v.g || '').trim().replace(',', '.'); if (t && !(+t >= 0 && +t <= 100)) { toast('Escribe un número'); return false; } setEx(x.path, t ? { grade: t, done: true } : { grade: '' }); paintExBar(); }
+  });
+};
+/* última página leída */
+let exSaveT = null;
+document.addEventListener('scroll', () => {
+  if (S.view !== 'tool:archivo' || !$('#pdfp') || !UI.ex.cur) return; clearTimeout(exSaveT);
+  exSaveT = setTimeout(() => {
+    const pgs = $$('.pdfpg'); if (!pgs.length) return; let n = 1;
+    for (let i = 0; i < pgs.length; i++) { if (pgs[i].getBoundingClientRect().bottom > innerHeight * .35) { n = i + 1; break; } n = i + 1; }
+    if ((exOf(UI.ex.cur).page || 1) !== n) setEx(UI.ex.cur, { page: n });
+  }, 1200);
+}, { capture: true, passive: true });
+function pdfResume(x, box) {
+  const pg = exOf(x.path).page || 1; if (pg < 2) return; const el = box.children[pg - 1]; if (!el) return;
+  el.scrollIntoView({ block: 'start' }); toast(`Continúas en la página ${pg}`);
+}
+
+/* ---- Temas que cubre cada examen (archivo Examenes/temas.txt) ---- */
+S.exLinks = new Map(); S.docExams = new Map();
+function resolveTema(subj, token) {
+  let p = docForTopic(subj, token), d = p && S.byPath.get(p);
+  if (!d) { const nt = norm(token).trim(); if (nt.length >= 3) { const c = allDocs().filter(f => f.subj === subj && (norm(f.title).includes(nt) || norm(f.name).includes(nt))); if (c.length === 1) d = c[0]; } }
+  return d || null;
+}
+function applyTemas(subj, text) {
+  const exams = S.exams.get(subj) || [];
+  for (const raw of text.split('\n')) {
+    const ln = raw.trim(); if (!ln || ln.startsWith('#')) continue; const i = ln.indexOf(':'); if (i < 1) continue;
+    const nm = norm(ln.slice(0, i).trim()), bare = s => norm(s).replace(/\.pdf$/, '');
+    const x = exams.find(e => bare(e.name) === bare(nm) || norm(e.path).endsWith('/' + norm(nm)) || norm(e.title) === nm); if (!x) continue;
+    const links = ln.slice(i + 1).split(/[,;]/).map(t => t.trim()).filter(Boolean).map(token => ({ token, doc: resolveTema(subj, token) }));
+    S.exLinks.set(x.path, links);
+    links.forEach(l => { if (l.doc) { if (!S.docExams.has(l.doc.path)) S.docExams.set(l.doc.path, new Set()); S.docExams.get(l.doc.path).add(x); } });
+  }
+}
+async function loadExamTemas() {
+  S.exLinks = new Map(); S.docExams = new Map(); if (!S.exMeta || !S.exMeta.length) return;
+  await Promise.all(S.exMeta.map(async p => { try { const r = await fetch(rawUrl(p) + '?v=' + Math.floor(Date.now() / 3e5)); if (r.ok) applyTemas(p.split('/')[0], await r.text()); } catch {} }));
+  if (S.view === 'doc' && S.cur) examChips(S.cur);
+  else if ((S.view === 'tool:archivo' && !$('#pdfp')) || (S.view || '').startsWith('subject:')) rerender();
+  else if ($('#pdfp')) { const x = curExam(); const h = $('#pdfch'); if (h && x) h.innerHTML = temaChips(x); }
+}
+document.addEventListener('rv-indexed', loadExamTemas);
+function temaChips(x) {
+  return (S.exLinks.get(x.path) || []).map(t => t.doc ? `<a class="bd" href="${href(t.doc.path)}">${esc(t.doc.title)}</a>` : `<span class="bd">${esc(t.token)}</span>`).join('');
+}
+function examChips(f) {
+  const old = $('#exchips'); if (old) old.remove(); const md = $('#md'); const l = [...(S.docExams.get(f.path) || [])]; if (!md || !l.length) return;
+  l.sort(examSort); md.insertAdjacentHTML('beforebegin', `<p id="exchips" class="exchips">${ico('pdf')} Cae en <b>${l.length}</b> ${l.length === 1 ? 'examen' : 'exámenes'}: ${l.map(x => `<a class="bd" href="${examOpen(x)}">${esc(x.title)}</a>`).join('')}</p>`);
+}
+function topTemas(subj) {
+  const c = new Map(); for (const [k, set] of S.docExams) { const d = S.byPath.get(k); if (d && (!subj || d.subj === subj)) c.set(d, set.size); }
+  const l = [...c].sort((a, b) => b[1] - a[1]).slice(0, 8); if (!l.length) return '';
+  const mx = l[0][1];
+  return `<section class="pnl tm"><h3>Temas que más caen</h3>${l.map(([d, n]) => `<a class="tm-row" href="${href(d.path)}"><b>${esc(subj ? d.title : d.subj + ' · ' + d.title)}</b><span class="tm-bar"><i style="width:${Math.round(n / mx * 100)}%"></i></span><span>${n} ${n === 1 ? 'examen' : 'exámenes'}</span></a>`).join('')}</section>`;
+}
 
 </script>
 </body>
