@@ -2,7 +2,7 @@ name: Actualizar índice de resúmenes
 on:
   push:
     branches: [main]
-    paths: ['**/*.md']
+    paths: ['**/*.md', '**/*.pdf']
   workflow_dispatch:
 permissions:
   contents: write
