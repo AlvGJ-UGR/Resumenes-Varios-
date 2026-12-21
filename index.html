@@ -730,6 +730,17 @@ body.auto .page,body.auto.noside .page{justify-content:center}
 @media(max-width:640px){.sess-h{flex-wrap:wrap}.tm-row{grid-template-columns:70px 1fr 80px}}
 @media print{.cheat .ch-g{columns:3;column-gap:12px;font-size:9pt;color:#000}.cheat .ch-i{break-inside:avoid;border:1px solid #bbb;padding:5px 7px;margin:0 0 7px}.cheat .ch-i small{display:block;color:#444;font-size:7.5pt;margin-top:3px}}
 
+/* Visor de PDF */
+.pdfbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:sticky;top:var(--top);z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.pdfbar select{min-width:0;max-width:min(46vw,420px);flex:1 1 140px;padding:7px 10px;border-radius:10px;border:1px solid var(--line2);background:var(--s1);color:var(--tx);font:inherit;font-size:.9em}
+.pdfbar .grow{flex:1}.btn.off{opacity:.4;pointer-events:none}
+.pdft{font-size:1.15rem;margin:14px 0 0}
+.pdfp{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:14px 0 40px;overflow-x:auto}
+.pdfpg{background:#fff;border-radius:4px;box-shadow:0 2px 14px rgba(0,0,0,.35);flex:none;margin:0 auto;overflow:hidden}
+.pdfpg canvas{display:block;width:100%;height:auto}
+
+@media(max-width:640px){.pdfbar select{max-width:100%;flex-basis:100%;order:5}}
+
 </style>
 </head>
 <body>
@@ -1469,7 +1480,7 @@ const TOOLS = [
   { id: 'ayuda', label: 'Ayuda y formato de los resúmenes', short: 'Ayuda', icon: 'help' },
   { id: 'ajustes', label: 'Ajustes y copia de seguridad', short: 'Ajustes', icon: 'settings' }
 ];
-const toolUrl = id => id === 'inicio' ? '#/' : toolHref(id);
+const toolUrl = (id, qs) => id === 'inicio' ? '#/' : toolHref(id, qs);
 
 function V(html, cls = '') {
   const m = $('#main');
@@ -3340,8 +3351,9 @@ function examOf(p) {
 }
 const examSort = (a, b) => cmp(b.sub, a.sub) || (b.year || '').localeCompare(a.year || '') || cmp(a.name, b.name);
 const examView_ = x => `${REPO}/blob/${CFG.branch}/${encPath(x.path)}`, examGet_ = x => `${REPO}/raw/${CFG.branch}/${encPath(x.path)}`;
+const examOpen = x => toolUrl('archivo', 'f=' + encodeURIComponent(x.path));
 const examUpload = k => `${REPO}/upload/${CFG.branch}/${encodeURIComponent(k)}/Examenes`;
-const examRow = (x, showSubj) => `<div class="dr"><span class="dr-a"><span class="dr-t">${ico('pdf')} ${esc(x.title)}</span><span class="dr-m">${showSubj ? `<span class="bd sb">${esc(x.subj)}</span>` : ''}${x.sub ? `<span class="bd">${esc(x.sub)}</span>` : ''}${x.year && x.year !== x.sub ? `<span class="bd">${x.year}</span>` : ''}</span></span><a class="btn sm" href="${examView_(x)}" target="_blank" rel="noopener">Ver</a><a class="btn sm" href="${examGet_(x)}" download rel="noopener">Descargar</a></div>`;
+const examRow = (x, showSubj) => `<div class="dr"><span class="dr-a"><span class="dr-t">${ico('pdf')} ${esc(x.title)}</span><span class="dr-m">${showSubj ? `<span class="bd sb">${esc(x.subj)}</span>` : ''}${x.sub ? `<span class="bd">${esc(x.sub)}</span>` : ''}${x.year && x.year !== x.sub ? `<span class="bd">${x.year}</span>` : ''}</span></span><a class="btn sm pri" href="${examOpen(x)}">Ver</a><a class="btn sm" href="${examGet_(x)}" download rel="noopener">Descargar</a></div>`;
 function examSection(k) {
   const l = (S.exams && S.exams.get(k) || []).slice().sort(examSort), m = new Map();
   l.forEach(x => { if (!m.has(x.sub)) m.set(x.sub, []); m.get(x.sub).push(x); });
@@ -3355,7 +3367,9 @@ function examList() {
   const l = [...(S.exams || new Map()).values()].flat().filter(x => (!F.subj || x.subj === F.subj) && (!nq || norm(x.title + ' ' + x.sub + ' ' + x.subj).includes(nq))).sort((a, b) => cmp(a.subj, b.subj) || examSort(a, b));
   box.innerHTML = `<p class="count">${plural(l.length, 'examen', 'exámenes')}</p>` + (l.length ? `<div class="dl">${l.map(x => examRow(x, true)).join('')}</div>` : emptyBox('pdf', 'No hay exámenes.', 'Crea una carpeta <code>Examenes</code> dentro de cada asignatura y sube ahí los PDFs.'));
 }
-function archivoView() {
+function archivoView(q) {
+  const f = q && q.get && q.get('f'), x = f && [...S.exams.values()].flat().find(e => e.path === f);
+  if (x) return pdfViewer(x);
   S.view = 'tool:archivo'; S.cur = null; document.title = `Exámenes anteriores · ${CFG.titulo}`; const F = UI.ex;
   V(`<h1 class="ph">${ico('pdf')} Exámenes anteriores</h1><p class="sub">PDFs de la carpeta <code>Examenes</code> de cada asignatura. Para añadir uno, súbelo al repositorio y aparece aquí solo.</p>
     <div class="pnl libf"><label class="sel grow"><span>Buscar</span><input type="search" class="inp" data-ex="q" value="${esc(F.q)}" placeholder="Año, convocatoria…"></label><label class="sel"><span>Asignatura</span><select data-ex="subj">${optHtml(subjOptions(), F.subj)}</select></label></div><div id="exl"></div>`);
@@ -3364,6 +3378,71 @@ function archivoView() {
 document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.ex; if (k && S.view === 'tool:archivo') { UI.ex[k] = e.target.value; examList(); } });
 document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.ex; if (k === 'subj' && S.view === 'tool:archivo') { UI.ex.subj = e.target.value; examList(); } });
 TOOLVIEWS.archivo = archivoView;
+
+/* ---- Visor de PDF integrado (pdf.js) ---- */
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+let pdfLib = null, pdfTok = 0, pdfIO = null; const pdfBuf = new Map();
+function loadPdfJs() {
+  if (pdfLib) return pdfLib;
+  return pdfLib = (async () => {
+    await new Promise((ok, no) => { const s = document.createElement('script'); s.src = PDFJS + 'pdf.min.js'; s.onload = ok; s.onerror = () => no(new Error('No se pudo cargar el visor')); document.head.append(s); });
+    const r = await fetch(PDFJS + 'pdf.worker.min.js'); if (!r.ok) throw new Error('No se pudo cargar el visor');
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([await r.text()], { type: 'text/javascript' }));
+    return window.pdfjsLib;
+  })().catch(e => { pdfLib = null; throw e; });
+}
+async function getPdfData(path) {
+  if (!pdfBuf.has(path)) { const r = await fetch(rawUrl(path)); if (!r.ok) throw new Error('HTTP ' + r.status); pdfBuf.set(path, await r.arrayBuffer()); if (pdfBuf.size > 4) pdfBuf.delete(pdfBuf.keys().next().value); }
+  return pdfBuf.get(path).slice(0);
+}
+async function drawPdfPage(doc, el, dpr, tok) {
+  try {
+    const pg = await doc.getPage(+el.dataset.i); if (tok !== pdfTok) return;
+    const w = el.clientWidth, v0 = pg.getViewport({ scale: 1 }), sc = w / v0.width, v = pg.getViewport({ scale: sc * dpr });
+    const c = document.createElement('canvas'); c.width = Math.floor(v.width); c.height = Math.floor(v.height);
+    await pg.render({ canvasContext: c.getContext('2d'), viewport: v }).promise; if (tok !== pdfTok) return;
+    el.style.height = 'auto'; el.replaceChildren(c);
+  } catch (e) { if (tok === pdfTok) el.textContent = 'No se pudo dibujar la página'; }
+}
+async function showPdf(x) {
+  const tok = ++pdfTok, box = $('#pdfp'); if (!box) return;
+  box.innerHTML = '<p class="muted pad">Cargando…</p>'; if (pdfIO) { pdfIO.disconnect(); pdfIO = null; }
+  try {
+    const [lib, data] = await Promise.all([loadPdfJs(), getPdfData(x.path)]); if (tok !== pdfTok) return;
+    const doc = await lib.getDocument({ data }).promise; if (tok !== pdfTok) return;
+    const first = await doc.getPage(1), v1 = first.getViewport({ scale: 1 }), W = Math.round(Math.min(box.clientWidth, 1000) * (UI.ex.z || 1)), dpr = Math.min(2, window.devicePixelRatio || 1);
+    box.innerHTML = ''; const n = $('#pdfn'); if (n) n.textContent = plural(doc.numPages, 'página', 'páginas');
+    pdfIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !e.target._r) { e.target._r = 1; drawPdfPage(doc, e.target, dpr, tok); } }), { rootMargin: '800px 0px' });
+    for (let i = 1; i <= doc.numPages; i++) { const d = document.createElement('div'); d.className = 'pdfpg'; d.dataset.i = i; d.style.width = W + 'px'; d.style.height = Math.round(v1.height * W / v1.width) + 'px'; box.append(d); pdfIO.observe(d); }
+    const nx = pdfNeighbors(x).next; if (nx) getPdfData(nx.path).catch(() => {});
+  } catch (e) { if (tok === pdfTok) box.innerHTML = `<div class="empty"><b>No se pudo abrir el PDF.</b><span>${esc(e.message || e)} · <a href="${examView_(x)}" target="_blank" rel="noopener">Abrir en GitHub ↗</a></span></div>`; }
+}
+function pdfNeighbors(x) {
+  const l = (S.exams.get(x.subj) || []).slice().sort(examSort), i = l.findIndex(e => e.path === x.path);
+  return { list: l, i, prev: l[i - 1], next: l[i + 1] };
+}
+function pdfViewer(x) {
+  S.view = 'tool:archivo'; S.cur = null; UI.ex.cur = x.path; document.title = `${x.title} · ${CFG.titulo}`;
+  const nb = pdfNeighbors(x), lab = e => (e.sub ? e.sub + ' · ' : '') + e.title;
+  V(`<div class="pdfbar"><a class="btn sm" href="${toolUrl('archivo')}">← Exámenes</a>
+    <a class="btn sm${nb.prev ? '' : ' off'}" ${nb.prev ? `href="${examOpen(nb.prev)}"` : 'aria-disabled="true"'} title="Anterior ( [ )">←</a>
+    <select data-ex="goto" aria-label="Elegir examen">${nb.list.map(e => `<option value="${esc(e.path)}"${e.path === x.path ? ' selected' : ''}>${esc(lab(e))}</option>`).join('')}</select>
+    <a class="btn sm${nb.next ? '' : ' off'}" ${nb.next ? `href="${examOpen(nb.next)}"` : 'aria-disabled="true"'} title="Siguiente ( ] )">→</a>
+    <span class="grow"></span><span class="muted" id="pdfn"></span>
+    <button class="btn sm" data-act="pdf-zoom" data-d="-0.25" aria-label="Alejar">−</button><button class="btn sm" data-act="pdf-zoom" data-d="0.25" aria-label="Acercar">+</button>
+    <a class="btn sm" href="${examGet_(x)}" download rel="noopener">${ico('download')}</a><a class="btn sm" href="${examView_(x)}" target="_blank" rel="noopener" title="Abrir en GitHub">GitHub ↗</a></div>
+    <h1 class="ph pdft">${esc(x.title)}</h1><div id="pdfp" class="pdfp"></div>`, 'pdfv');
+  window.scrollTo(0, 0); showPdf(x);
+}
+ACT['pdf-zoom'] = el => { UI.ex.z = Math.max(.75, Math.min(2.5, (UI.ex.z || 1) + +el.dataset.d)); const x = [...S.exams.values()].flat().find(e => e.path === UI.ex.cur); if (x) showPdf(x); };
+document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.ex === 'goto') location.hash = examOpen({ path: e.target.value }); });
+document.addEventListener('keydown', e => {
+  if (S.view !== 'tool:archivo' || !$('#pdfp') || typing() || e.ctrlKey || e.metaKey || e.altKey || $('.ov')) return;
+  if (e.key !== '[' && e.key !== ']') return; const x = [...S.exams.values()].flat().find(y => y.path === UI.ex.cur); if (!x) return;
+  const t = pdfNeighbors(x)[e.key === '[' ? 'prev' : 'next']; if (t) location.hash = examOpen(t);
+});
+addEventListener('resize', debounce(() => { if (S.view === 'tool:archivo' && $('#pdfp')) { const x = [...S.exams.values()].flat().find(y => y.path === UI.ex.cur); if (x && Math.abs((pdfLastW || 0) - $('#pdfp').clientWidth) > 40) { pdfLastW = $('#pdfp').clientWidth; showPdf(x); } } }, 300));
+let pdfLastW = 0;
 
 </script>
 </body>
