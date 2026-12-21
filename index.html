@@ -882,7 +882,7 @@ const store = {
 const K = { st: 'rv-st', fav: 'rv-fav', hist: 'rv-hist', exams: 'rv-exams', tasks: 'rv-tasks', rev: 'rv-rev', uc: 'rv-ucards', srs: 'rv-srs', log: 'rv-log', pos: 'rv-pos', notes: 'rv-notes', hl: 'rv-hl', pomo: 'rv-pomo', goal: 'rv-goal' };
 
 /* ---------- Estado global ---------- */
-const S = { subjects: [], byPath: new Map(), bySubj: new Map(), view: '', tok: 0, noAnim: false, offline: false, curDoc: null, cur: null, refs: new Map() };
+const S = { exams: new Map(), subjects: [], byPath: new Map(), bySubj: new Map(), view: '', tok: 0, noAnim: false, offline: false, curDoc: null, cur: null, refs: new Map() };
 const IDX = { started: false, ready: false, done: 0, total: 0 };
 const UI = { lib: { q: '', subj: '', tipo: '', dif: '', est: '', tag: '', tema: '', fav: false }, form: { subj: '', q: '', meta: false }, map: { subj: '' }, cal: { m: null, d: null }, taskf: 'pend', cardsf: { subj: '', doc: '', sec: '', topic: '', n: '20', lim: 60 }, quizf: { subj: '', doc: '', sec: '', topic: '', n: '10', lvl: 'hard' } };
 const allDocs = () => S.subjects.flatMap(s => s.files);
@@ -1127,7 +1127,7 @@ async function fetchTree() {
       // Plan C: índice generado por la acción de GitHub (index.json)
       const r = await fetch(rawUrl('index.json')); if (!r.ok) throw e;
       const j = await r.json(); if (!j || !j.files) throw e;
-      return Object.keys(j.files);
+      return Object.keys(j.files).concat(j.pdfs || []);
     }
   }
 }
@@ -1161,8 +1161,9 @@ function setSubjects(list) {
   }
 }
 function build(paths) {
-  const map = new Map();
+  const map = new Map(); S.exams = new Map();
   for (const p of paths) {
+    const ex = examOf(p); if (ex) { if (!S.exams.has(ex.subj)) S.exams.set(ex.subj, []); S.exams.get(ex.subj).push(ex); continue; }
     if (!/\.(md|markdown)$/i.test(p)) continue;
     const parts = p.split('/');
     if (parts.length < 2 || parts[0].startsWith('.') || /^readme\.(md|markdown)$/i.test(parts[parts.length - 1])) continue;
@@ -1170,7 +1171,7 @@ function build(paths) {
     if (!map.has(key)) map.set(key, []);
     map.get(key).push({ path: p, subj: key, sub: parts.slice(1, -1).join(' / '), name, title: prettify(name), meta: {}, tags: [], type: '', diff: 0, topic: parts.slice(1, -1).join(' / '), order: null, cards: [], quiz: [], forms: [] });
   }
-  const keys = [...new Set([...CFG.orden, ...map.keys()])].filter(k => map.has(k) || CFG.orden.includes(k));
+  const keys = [...new Set([...CFG.orden, ...map.keys(), ...S.exams.keys()])].filter(k => map.has(k) || S.exams.has(k) || CFG.orden.includes(k));
   setSubjects(keys.map(k => ({ key: k, files: (map.get(k) || []).sort(docSort) })));
 }
 const docSort = (a, b) => cmp(a.sub, b.sub) || ((a.order ?? 1e9) - (b.order ?? 1e9)) || cmp(a.name, b.name);
@@ -1458,6 +1459,7 @@ const TOOLS = [
   { id: 'quiz', main: 1, label: 'Autoevaluación', short: 'Quiz', icon: 'quiz' },
   { id: 'debiles', label: 'Puntos débiles', short: 'Débiles', icon: 'target' },
   { id: 'glosario', label: 'Glosario', short: 'Glosario', icon: 'book' },
+  { id: 'archivo', label: 'Exámenes anteriores (PDF)', short: 'Exámenes PDF', icon: 'pdf' },
   { id: 'formulas', label: 'Biblioteca de fórmulas', short: 'Fórmulas', icon: 'sigma' },
   { id: 'mapas', label: 'Mapas conceptuales', short: 'Mapas', icon: 'map' },
   { id: 'examenes', label: 'Planificador de exámenes', short: 'Exámenes', icon: 'target' },
@@ -1580,7 +1582,8 @@ function subjectView(s) {
     <header class="shd" style="--c:${s.color}"><span class="sc-ic big">${ico(s.icon)}</span><div><h1 class="ph">${esc(s.key)}${s.name ? ` <small>${esc(s.name)}</small>` : ''}</h1><p class="sub">${plural(p.total, 'tema', 'temas')} · <b>${p.pct}%</b> dominado · <a href="${folderUrl(s.key)}" target="_blank" rel="noopener">carpeta en GitHub ↗</a></p></div></header>
     ${segBar(p)}<div class="legend">${STATES.map(([k, l]) => `<span><span class="dot ${k}"></span>${l} ${p.c[k]}</span>`).join('')}</div>
     <div class="dh-act"><button class="btn" data-act="pdf" data-s="${esc(s.key)}">${ico('pdf')} Exportar PDF</button><a class="btn" href="${toolUrl('biblioteca')}" data-act="lib-subj" data-s="${esc(s.key)}">${ico('filter')} Filtrar</a><a class="btn" href="${toolUrl('tarjetas', 'subj=' + encodeURIComponent(s.key))}">${ico('cards')} Tarjetas${nCards ? ' (' + nCards + ')' : ''}</a><a class="btn" href="${toolUrl('quiz', 'subj=' + encodeURIComponent(s.key))}">${ico('quiz')} Autoevaluar</a><a class="btn" href="${toolUrl('formulas', 'subj=' + encodeURIComponent(s.key))}">${ico('sigma')} Fórmulas</a><a class="btn" href="${toolUrl('mapas', 'subj=' + encodeURIComponent(s.key))}">${ico('map')} Mapa</a></div>
-    ${groups || emptyBox('book', 'Esta carpeta aún no tiene resúmenes en Markdown.')}`);
+    ${groups || (S.exams.has(s.key) ? '' : emptyBox('book', 'Esta carpeta aún no tiene resúmenes en Markdown.'))}
+    ${examSection(s.key)}`);
 }
 ACT['lib-subj'] = el => { UI.lib = { q: '', subj: el.dataset.s, tipo: '', dif: '', est: '', tag: '', tema: '', fav: false }; };
 
@@ -3327,6 +3330,40 @@ ACT['cheat-pdf'] = async () => {
 };
 { const _fv = TOOLVIEWS.formulas; TOOLVIEWS.formulas = function (...a) { _fv(...a); const h = $('#main .ph'); if (h && !$('[data-act=cheat-pdf]')) h.insertAdjacentHTML('afterend', `<p><button class="btn" data-act="cheat-pdf">${ico('print')} Chuleta en PDF (con el filtro actual)</button></p>`); }; }
 Object.assign(TOOLVIEWS, { hoy: hoyView, debiles: debilesView, glosario: glosarioView });
+
+/* ============ Exámenes en PDF: carpeta «Examenes» dentro de cada asignatura ============ */
+function examOf(p) {
+  if (!/\.pdf$/i.test(p)) return null; const parts = p.split('/');
+  if (parts.length < 3 || parts[0].startsWith('.') || !/^(examenes|examen|exams?)$/.test(norm(parts[1]))) return null;
+  const name = parts[parts.length - 1], yr = (p.match(/(?:^|[^0-9])((?:19|20)\d\d)(?![0-9])/) || [])[1] || '';
+  return { path: p, subj: parts[0], sub: parts.slice(2, -1).join(' / '), name, title: name.replace(/\.pdf$/i, '').replace(/_+/g, ' ').replace(/\s+/g, ' ').trim(), year: yr };
+}
+const examSort = (a, b) => cmp(b.sub, a.sub) || (b.year || '').localeCompare(a.year || '') || cmp(a.name, b.name);
+const examView_ = x => `${REPO}/blob/${CFG.branch}/${encPath(x.path)}`, examGet_ = x => `${REPO}/raw/${CFG.branch}/${encPath(x.path)}`;
+const examUpload = k => `${REPO}/upload/${CFG.branch}/${encodeURIComponent(k)}/Examenes`;
+const examRow = (x, showSubj) => `<div class="dr"><span class="dr-a"><span class="dr-t">${ico('pdf')} ${esc(x.title)}</span><span class="dr-m">${showSubj ? `<span class="bd sb">${esc(x.subj)}</span>` : ''}${x.sub ? `<span class="bd">${esc(x.sub)}</span>` : ''}${x.year && x.year !== x.sub ? `<span class="bd">${x.year}</span>` : ''}</span></span><a class="btn sm" href="${examView_(x)}" target="_blank" rel="noopener">Ver</a><a class="btn sm" href="${examGet_(x)}" download rel="noopener">Descargar</a></div>`;
+function examSection(k) {
+  const l = (S.exams && S.exams.get(k) || []).slice().sort(examSort), m = new Map();
+  l.forEach(x => { if (!m.has(x.sub)) m.set(x.sub, []); m.get(x.sub).push(x); });
+  const up = `<a class="btn sm" href="${examUpload(k)}" target="_blank" rel="noopener">${ico('upload')} Añadir PDF</a>`;
+  if (!l.length) return `<h3 class="lh">Exámenes</h3><p class="muted">Aún no hay exámenes. Sube PDFs a la carpeta <code>${esc(k)}/Examenes/</code> del repositorio. ${up}</p>`;
+  return `<h3 class="lh">Exámenes (${l.length}) ${up}</h3>` + [...m].map(([sub, xs]) => `${sub ? `<p class="muted fsec">${esc(sub)}</p>` : ''}<div class="dl">${xs.map(x => examRow(x, false)).join('')}</div>`).join('');
+}
+UI.ex = { q: '', subj: '' };
+function examList() {
+  const F = UI.ex, box = $('#exl'); if (!box) return; const nq = norm(F.q);
+  const l = [...(S.exams || new Map()).values()].flat().filter(x => (!F.subj || x.subj === F.subj) && (!nq || norm(x.title + ' ' + x.sub + ' ' + x.subj).includes(nq))).sort((a, b) => cmp(a.subj, b.subj) || examSort(a, b));
+  box.innerHTML = `<p class="count">${plural(l.length, 'examen', 'exámenes')}</p>` + (l.length ? `<div class="dl">${l.map(x => examRow(x, true)).join('')}</div>` : emptyBox('pdf', 'No hay exámenes.', 'Crea una carpeta <code>Examenes</code> dentro de cada asignatura y sube ahí los PDFs.'));
+}
+function archivoView() {
+  S.view = 'tool:archivo'; S.cur = null; document.title = `Exámenes anteriores · ${CFG.titulo}`; const F = UI.ex;
+  V(`<h1 class="ph">${ico('pdf')} Exámenes anteriores</h1><p class="sub">PDFs de la carpeta <code>Examenes</code> de cada asignatura. Para añadir uno, súbelo al repositorio y aparece aquí solo.</p>
+    <div class="pnl libf"><label class="sel grow"><span>Buscar</span><input type="search" class="inp" data-ex="q" value="${esc(F.q)}" placeholder="Año, convocatoria…"></label><label class="sel"><span>Asignatura</span><select data-ex="subj">${optHtml(subjOptions(), F.subj)}</select></label></div><div id="exl"></div>`);
+  examList();
+}
+document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.ex; if (k && S.view === 'tool:archivo') { UI.ex[k] = e.target.value; examList(); } });
+document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.ex; if (k === 'subj' && S.view === 'tool:archivo') { UI.ex.subj = e.target.value; examList(); } });
+TOOLVIEWS.archivo = archivoView;
 
 </script>
 </body>
