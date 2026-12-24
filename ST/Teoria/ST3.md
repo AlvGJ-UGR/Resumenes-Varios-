@@ -5,10 +5,12 @@
 > **Qué es este documento:** esquema completo del Tema 3 (50 diapositivas "lógicas", 77 páginas con las animaciones), ordenado como el tema: **concepto → directorios → DNS → seguridad**. Cada concepto se explica una sola vez y al final hay cuadros comparativos, un glosario y un test.
 >
 > **Marcas:**
-> - **BÁSICO / COMPL.** — es la etiqueta que el profesor pone a cada diapositiva. **BÁSICO** = núcleo del tema; **COMPL.** = complementario (menos prioritario, pero forma parte del temario y puede caer en preguntas de comprensión).
+> - **BÁSICO / COMPL.** — es la etiqueta que el profesor pone a cada diapositiva. **BÁSICO** = núcleo del tema; **COMPL.** = complementario.
 > - Lo que no lleva marca es contenido **de las diapositivas**.
 > - > **Ampliación:** explicación **añadida** por mí (no está en las diapositivas).
 > - **(n/50)** = número de diapositiva.
+> - Las figuras son de las diapositivas; para verlas, la carpeta `img1/` debe estar junto a este archivo.
+> - **⚠️ Ojo** = aviso sobre algo que se presta a confusión.
 
 ---
 
@@ -47,18 +49,8 @@ El tema responde a **tres preguntas guía**:
 
 Para acceder a una web, enviar un correo o iniciar una llamada IP, hacen falta **otras funciones antes o durante el servicio**:
 
-```
-                    ┌──────────────────────────────┐
-                    │        SERVICIO DE RED       │
-                    │   web · correo · telefonía   │
-                    └───────┬──────────┬───────────┘
-                            │          │          │
-              ┌─────────────▼─┐ ┌──────▼────────┐ ┌▼──────────────────┐
-              │ Resolver un   │ │  Localizar    │ │ Proteger la       │
-              │ nombre        │ │  información  │ │ comunicación      │
-              │     DNS       │ │  directorio   │ │   seguridad       │
-              └───────────────┘ └───────────────┘ └───────────────────┘
-```
+![Funciones de apoyo de un servicio de red](img1/diap03.png)
+*Diapositiva 3: Funciones de apoyo de un servicio de red*
 
 > **Idea clave:** muchos servicios de red **necesitan apoyarse en otros servicios** que **resuelven nombres, localizan información o aportan seguridad**.
 
@@ -72,8 +64,6 @@ Para acceder a una web, enviar un correo o iniciar una llamada IP, hacen falta *
 | **Directorios** | **Organizan y permiten consultar información** sobre usuarios, sistemas y recursos de una red o sistema de comunicaciones |
 | **Resolución de nombres (DNS)** | Su utilidad principal es **traducir un nombre de dominio a una dirección IP**; también puede proporcionar **información sobre servidores y servicios** |
 | **Seguridad** | Proporciona **servicios y mecanismos de seguridad** para proteger **las comunicaciones, los sistemas y los recursos** |
-
----
 
 ---
 
@@ -106,16 +96,8 @@ Una red puede tener **muchos usuarios, terminales, servidores y otros recursos**
 
 ### 2.3 X.500: arquitectura básica (7/50)
 
-```
-              Usuario
-                 │
-                DUA                         DUA = Directory User Agent
-                 │ DAP                      DSA = Directory System Agent
-                DSA ─── DSP ───► DSA        DAP = Directory Access Protocol
-                 │ DSP           │ DSP      DSP = Directory System Protocol
-                DSA ◄── DSP ───  DSA
-                     (directorio distribuido entre varios DSA)
-```
+![Arquitectura X.500](img1/diap07.png)
+*Diapositiva 7: Arquitectura X.500*
 
 | Elemento | Qué es |
 |----------|--------|
@@ -139,21 +121,15 @@ Una red puede tener **muchos usuarios, terminales, servidores y otros recursos**
 
 **Ejemplo (red universitaria como la UGR):**
 
-```
-                      c=ES                     (country)
-                        │
-                      o=UGR                    (organization)
-                        │
-                    ou=ETSIIT                  (organizational unit)
-                   /          \
-         ou=Personas          ou=Equipos
-              │                    │
-      cn=Profesor ST        cn=Servidor Web    (entradas hoja)
-```
+![Ejemplo de DIT](img1/diap08.png)
+*Diapositiva 8: Ejemplo de DIT*
 
 > **El DIT proporciona una visión lógica única del directorio**, aunque **sus distintas partes pueden estar almacenadas y gestionadas por DSA diferentes**.
 
 ### 2.5 RDN y DN: cómo identificamos una entrada (9/50)
+
+![Camino hasta una entrada](img1/diap09.png)
+*Diapositiva 9: Camino hasta una entrada*
 
 | Concepto | Definición | Ejemplo |
 |----------|-----------|---------|
@@ -231,14 +207,8 @@ Además de por **la información que contienen**, X.500 clasifica los atributos 
 
 ### 2.10 Distribución de la información del directorio (14/50)
 
-```
-        DSA 1 ┄┄┄┄ [ c=ES ─ o=UGR ─ ou=ETSIIT ]
-                           /                \
-   DSA 2 ┄ [ ou=Personas ]              [ ou=Equipos ] ┄ DSA 3
-                │                              │
-         cn=Profesor ST                  cn=Servidor Web
-   (las líneas discontinuas delimitan contextos de nombramiento)
-```
+![Contextos de nombramiento](img1/diap14.png)
+*Diapositiva 14: Contextos de nombramiento*
 
 | Concepto | Definición |
 |----------|-----------|
@@ -249,6 +219,9 @@ Además de por **la información que contienen**, X.500 clasifica los atributos 
 - En el dibujo hay **un contexto por DSA** para simplificar, **pero un mismo DSA puede administrar varios contextos**.
 
 ### 2.11 Dominios de gestión y referencias entre DSA (15/50)
+
+![Dominio de gestión administrativa](img1/diap15.png)
+*Diapositiva 15: Dominio de gestión administrativa*
 
 | Concepto | Definición |
 |----------|-----------|
@@ -267,19 +240,8 @@ Además de por **la información que contienen**, X.500 clasifica los atributos 
 **Objetivo:** localizar `cn=Profesor ST, ou=Personas, ou=ETSIIT, o=UGR, c=ES`.
 **Reparto:** **DSA 1** gestiona `ou=ETSIIT`; **DSA 2** gestiona `ou=Personas`; **DSA 3** gestiona `ou=Equipos`.
 
-```
- DUA            DSA 1              DSA 2              DSA 3
-  │──DAP consulta─►│                  │                  │
-  │         (analiza el DN,           │                  │
-  │          reconoce el prefijo      │                  │
-  │          ou=Personas)             │                  │
-  │                │──DSP petición───►│                  │
-  │                │  (ref. subordinada)                 │
-  │                │           (localiza                  │
-  │                │          cn=Profesor ST)            │
-  │                │◄─DSP resultado───│                  │
-  │◄──DAP respuesta│                  │                  │
-```
+![Consulta en un directorio distribuido](img1/diap16.png)
+*Diapositiva 16: Consulta en un directorio distribuido*
 
 | Paso | Qué ocurre |
 |------|-----------|
@@ -347,8 +309,6 @@ ldapsearch -x -H ldap://servidor:389 -b ou=Personas,ou=ETSIIT,o=UGR,c=ES '(cn=Pr
 
 ---
 
----
-
 ## 3. El servicio DNS
 
 > Todo este bloque está marcado **BÁSICO**.
@@ -357,9 +317,8 @@ ldapsearch -x -H ldap://servidor:389 -b ou=Personas,ou=ETSIIT,o=UGR,c=ES '(cn=Pr
 
 Para acceder a `www.ugr.es`, ¿cómo sabe nuestro equipo **a qué IP enviar los paquetes**?
 
-```
-   www.ugr.es  ──(DNS: resolución de nombres)──►  dirección IP
-```
+![Resolución de nombres](img1/diap19.png)
+*Diapositiva 19: Resolución de nombres*
 
 > **DNS** (*Domain Name System*): **sistema distribuido de resolución de nombres** que permite obtener **información asociada a un nombre de dominio**, como **la dirección IP** necesaria para localizar un equipo o servicio.
 
@@ -375,17 +334,8 @@ Para acceder a `www.ugr.es`, ¿cómo sabe nuestro equipo **a qué IP enviar los 
 
 ### 3.3 Espacio de nombres: jerarquía y FQDN (21/50)
 
-```
-                    .                    ← Raíz
-          ┌─────────┼─────────┐
-         es        com       org         ← TLD
-          │
-         ugr                              ← 2.º nivel
-          │
-         tstc                             ← Subdominio
-          │
-         www                              ← Host
-```
+![Jerarquía del espacio de nombres](img1/diap21.png)
+*Diapositiva 21: Jerarquía del espacio de nombres*
 
 | Concepto | Definición | Ejemplo |
 |----------|-----------|---------|
@@ -403,21 +353,16 @@ Para acceder a `www.ugr.es`, ¿cómo sabe nuestro equipo **a qué IP enviar los 
 | **Delegación** | El responsable de un dominio **confía un subdominio a otros servidores autoritativos** |
 | **Zona** | **Conjunto de nombres administrados como una unidad** y **servidos por los mismos servidores autoritativos** |
 
-```
-        Zona autoritativa de ugr.es
-   ┌┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┐
-   ┆               ugr.es                 ┆
-   ┆             /        \               ┆
-   ┆   etsiit.ugr.es    ╔═══════════════╗ ┆
-   ┆         │          ║ tstc.ugr.es   ║◄┼── subdominio delegado
-   ┆ www.etsiit.ugr.es  ║ www.tstc...   ║ ┆   = ZONA DELEGADA: tstc.ugr.es
-   └┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄╚═══════════════╝┄┘
-```
+![Delegación y zonas](img1/diap22.png)
+*Diapositiva 22: Delegación y zonas*
 
 > **Idea clave:** `tstc.ugr.es` **sigue perteneciendo al dominio `ugr.es`**, pero **al delegarse pasa a formar una zona distinta**.
 > **Dominio ≠ zona:** el dominio incluye **todo lo que cuelga** de un nodo; la zona **solo lo administrado como una unidad** (sin lo delegado).
 
 ### 3.5 Servidores autoritativos de una zona (23/50)
+
+![Servidores primario y secundario](img1/diap23.png)
+*Diapositiva 23: Servidores primario y secundario*
 
 | Concepto | Definición |
 |----------|-----------|
@@ -445,15 +390,8 @@ Para acceder a `www.ugr.es`, ¿cómo sabe nuestro equipo **a qué IP enviar los 
 
 **Actores:** PC usuario con **resolver iterativo local** · **Raíz** (`.`) · **TLD** (`.es`) · **Autoritativo** de `ugr.es`.
 
-```
- resolver                Raíz            TLD .es          Autoritativo ugr.es
-    │──www.ugr.es?──────►│                  │                      │
-    │◄─referencia a .es──│                  │                      │
-    │──www.ugr.es?──────────────────────────►│                      │
-    │◄─────────────referencia a ugr.es───────│                      │
-    │──www.ugr.es?─────────────────────────────────────────────────►│
-    │◄─────────────────────────────registros DNS────────────────────│
-```
+![Resolución iterativa](img1/diap25.png)
+*Diapositiva 25: Resolución iterativa*
 
 | Paso | Qué ocurre |
 |------|-----------|
@@ -471,17 +409,8 @@ Para acceder a `www.ugr.es`, ¿cómo sabe nuestro equipo **a qué IP enviar los 
 
 **Actores:** **PC usuario (stub)** · **Resolver recursivo** · Raíz · TLD · Autoritativo.
 
-```
- PC (stub)     Resolver recursivo        Raíz       TLD .es     Autoritativo
-    │──www.ugr.es?──►│                    │            │            │
-    │                │──www.ugr.es?──────►│            │            │
-    │                │◄─ref. a .es────────│            │            │
-    │                │──www.ugr.es?───────────────────►│            │
-    │                │◄─ref. a ugr.es──────────────────│            │
-    │                │──www.ugr.es?──────────────────────────────────►│
-    │                │◄─registros DNS─────────────────────────────────│
-    │◄─respuesta final│
-```
+![Resolución recursiva](img1/diap26.png)
+*Diapositiva 26: Resolución recursiva*
 
 | Paso | Qué ocurre |
 |------|-----------|
@@ -496,10 +425,13 @@ Para acceder a `www.ugr.es`, ¿cómo sabe nuestro equipo **a qué IP enviar los 
 | | Iterativa (3.7) | Recursiva (3.8) |
 |--|-----------------|-----------------|
 | Quién habla con raíz, TLD y autoritativo | **El propio resolver** (local) | **El resolver recursivo** |
-| Qué recibe el PC | — (el resolver es local) | **La respuesta final** |
+| Qué recibe el PC | Los registros (el resolver está en el propio PC) | **La respuesta final** |
 | Referencias | Las sigue **el resolver** | Las sigue **el resolver recursivo**, no el PC |
 
 ### 3.9 Caché DNS (27/50, 28/50, 29/50)
+
+![Niveles de caché](img1/diap27.png)
+*Diapositiva 27: Niveles de caché*
 
 En los ejemplos anteriores se suponía **que no había información válida en caché**. En la práctica **los resultados de resoluciones anteriores se almacenan temporalmente y se reutilizan**.
 
@@ -507,18 +439,27 @@ En los ejemplos anteriores se suponía **que no había información válida en c
 |-----------------|--|
 | **PC / aplicación / sistema** | Puede mantener caché |
 | **Resolver DNS** | Mantiene normalmente **una caché compartida** |
-| **Servidores autoritativos (raíz, TLD, zonas)** | Tienen los **datos bajo su autoridad** |
+
+> **⚠️ Ojo:** los **servidores autoritativos** (raíz, TLD, zonas) aparecen en la figura, pero sus datos **no son caché**: son los datos **bajo su autoridad**.
 
 | ¿Qué puede almacenarse? | ¿Durante cuánto tiempo? |
 |-------------------------|------------------------|
 | **La respuesta final** y **la información que permita acortar resoluciones posteriores** | **No indefinidamente**: su validez la determina un **TTL** (*Time To Live*) |
 
 **Caso A — respuesta final en caché (28/50):**
+
+![Respuesta final en caché](img1/diap28.png)
+*Diapositiva 28: Respuesta final en caché*
+
 - El resolver **ya obtuvo antes la respuesta** de `www.ugr.es` y **sigue siendo válida** → **responde directamente al PC**.
 - **No consulta a la raíz, ni al TLD `.es`, ni al autoritativo de `ugr.es`.**
 - **Idea clave:** si la respuesta final sigue válida en caché, **se evita por completo una nueva resolución** a través de la jerarquía.
 
 **Caso B — información intermedia en caché (29/50):**
+
+![Información intermedia en caché](img1/diap29.png)
+*Diapositiva 29: Información intermedia en caché*
+
 - El resolver **no conoce todavía la respuesta** de `www.ugr.es`, **pero conserva información válida para localizar los autoritativos de `ugr.es`**.
 - **Puede saltarse la raíz y el TLD `.es`** y **consultar directamente al autoritativo**.
 - **Idea clave:** la información intermedia **no evita necesariamente toda la resolución, pero puede eliminar parte del recorrido**.
@@ -529,10 +470,8 @@ En los ejemplos anteriores se suponía **que no había información válida en c
 
 DNS representa la información mediante **Resource Records (RR)** o **registros de recursos**.
 
-```
-        NAME             TTL   CLASS  TYPE   RDATA
- web.aula.ugr.es.        3600   IN     A     192.0.2.20
-```
+![Campos de un Resource Record](img1/diap30.png)
+*Diapositiva 30: Campos de un Resource Record*
 
 | Campo | Significado |
 |-------|-------------|
@@ -578,6 +517,8 @@ DNS representa la información mediante **Resource Records (RR)** o **registros 
 | **Prioridad** | **Decide qué grupo se usa primero.** **Menor valor ⇒ mayor prioridad** |
 | **Peso** | **Reparte las peticiones dentro del mismo grupo de prioridad** |
 | **Puerto** | **Dónde se ofrece el servicio** (aquí **5060**) |
+
+> **⚠️ Ojo:** en la diapositiva 32 los SRV de ejemplo aparecen sin el nombre del servicio. El `_sip._udp.aula.ugr.es.` del esquema siguiente se toma de la zona de la diapositiva 33.
 
 En el ejemplo: **`voip1` y `voip2`** (prioridad **10**, el grupo preferido) se reparten **≈ 70 / 30**; **`voip3`** (prioridad **20**) solo entra **después**.
 
@@ -647,19 +588,8 @@ voip.aula.ugr.es.      3600 IN A     192.0.2.40
 
 **Una consulta y una respuesta** usan **la misma estructura general**: **cabecera + hasta cuatro secciones**.
 
-```
- ┌───────────────┐
- │    Header     │  control de consulta/respuesta
- ├───────────────┤
- │   Question    │  qué se está preguntando
- ├───────────────┤
- │    Answer     │  RR que responden a la consulta
- ├───────────────┤
- │   Authority   │  RR que apuntan hacia una autoridad
- ├───────────────┤
- │  Additional   │  RR con información adicional útil
- └───────────────┘
-```
+![Secciones de un mensaje DNS](img1/diap35.png)
+*Diapositiva 35: Secciones de un mensaje DNS*
 
 **Campos principales de la cabecera:**
 
@@ -712,13 +642,8 @@ El PC pregunta a su resolver por la **IPv4 de `www.aula.ugr.es`**.
 | **Conexión** | **No necesita establecer conexión previa** | Con conexión |
 | **Cuándo** | Siempre que la respuesta **quepa** | Si el cliente recibe **una respuesta UDP con `TC = 1`**, **repite la consulta por TCP**; el servidor devuelve **la respuesta completa**. **También se usa en las transferencias de zona** |
 
-```
- Cliente                                   Servidor
-   │──1. Consulta DNS  (UDP/53)───────────►│
-   │◄─2. Respuesta UDP truncada  (TC = 1)──│
-   │──3. Nueva consulta  (TCP/53)─────────►│
-   │◄─4. Respuesta completa────────────────│
-```
+![De UDP a TCP](img1/diap37.png)
+*Diapositiva 37: De UDP a TCP*
 
 > **Idea clave:** si una respuesta a una consulta UDP llega **truncada (`TC = 1`)**, el cliente **repite la consulta mediante TCP** para obtener la respuesta completa.
 > Referencia: **RFC 7766** (*DNS Transport over TCP*).
@@ -737,7 +662,7 @@ El PC pregunta a su resolver por la **IPv4 de `www.aula.ugr.es`**.
 
 Flujo: el resolver de `ugr.es` pregunta a la raíz → recibe la **referencia** a `dns.st.com` → pregunta a `dns.st.com` → obtiene **SRV + A** → el origen envía el `INVITE` a `1.2.3.4:5060`.
 
----
+> **⚠️ Ojo:** el ejercicio simplifica la jerarquía. En el DNS real la raíz delega en `com.` y son los servidores de `com.` los que delegan `st.com.`. Además, el SRV y el A se piden en consultas distintas, salvo que el servidor adjunte el A en *Additional*.
 
 ---
 
@@ -771,14 +696,8 @@ Flujo: el resolver de `ugr.es` pregunta a la raíz → recibe la **referencia** 
 
 ### 4.3 Servicio de seguridad ≠ mecanismo (40/50)
 
-```
- Propiedad deseada        Mecanismos                  Protocolos / sistemas
- ─────────────────        ──────────────────────      ─────────────────────────────
- Confidencialidad         Cifrado                     Transport Layer Security (TLS)
- Integridad               Message Authentication Code Internet Protocol Security (IPsec)
- Autenticación            Firma digital               Secure Shell (SSH)
-                          Certificados                Virtual Private Network (VPN)
-```
+![Propiedades, mecanismos y protocolos](img1/diap40.png)
+*Diapositiva 40: Propiedades, mecanismos y protocolos*
 
 > **Idea clave:** **un mismo mecanismo puede contribuir a varias propiedades**, y **un protocolo de seguridad normalmente combina varios mecanismos**.
 > Ejemplo: **TLS no es simplemente "cifrado"**: combina **autenticación, establecimiento de claves, protección de integridad y cifrado del tráfico**.
@@ -796,10 +715,8 @@ Flujo: el resolver de `ugr.es` pregunta a la raíz → recibe la **referencia** 
 
 Alice y Bob **comparten previamente la misma clave secreta K**; **sirve para cifrar y para descifrar**.
 
-```
- Alice                                                  Bob
- mensaje M ─►[ Cifrado con K ]─► C = E_K(M) ─►[ Descifrado con la misma K ]─► M
-```
+![Cifrado simétrico](img1/diap42.png)
+*Diapositiva 42: Cifrado simétrico*
 
 | | |
 |--|--|
@@ -808,6 +725,9 @@ Alice y Bob **comparten previamente la misma clave secreta K**; **sirve para cif
 | **Problema principal** | **Alice y Bob necesitan tener ya la misma clave secreta.** ¿Cómo la comparten **sin que un atacante la obtenga**? → **distribución segura de la clave** |
 
 ### 4.6 Criptografía asimétrica: clave pública y privada (43/50)
+
+![Par de claves y cifrado asimétrico](img1/diap43.png)
+*Diapositiva 43: Par de claves y cifrado asimétrico*
 
 Cada entidad tiene **un par de claves relacionadas matemáticamente**:
 
@@ -832,11 +752,8 @@ Cada entidad tiene **un par de claves relacionadas matemáticamente**:
 - **¿Por qué no ciframos todo así?** Las operaciones asimétricas son **mucho más costosas computacionalmente** que las simétricas.
 - En protocolos reales se usa sobre todo para: **autenticación · firmas digitales · establecimiento o protección de claves**.
 
-```
- Criptografía asimétrica ──►  Clave de sesión  ──►  Criptografía simétrica
- (autenticación, firma,      (secreto compartido)   (protección eficiente del tráfico)
-  establecimiento de claves)
-```
+![Clave de sesión](img1/diap44.png)
+*Diapositiva 44: Clave de sesión*
 
 > **Idea clave:** **simétrica y asimétrica no compiten entre sí; se usan de forma complementaria.**
 
@@ -846,7 +763,7 @@ Cada entidad tiene **un par de claves relacionadas matemáticamente**:
 |--|------------------|------------------------------------------|-------------------|
 | **¿Usa clave?** | **No** | **Sí: clave secreta compartida `K`** (es **simétrico**) | **Par de claves: privada / pública** |
 | **Entrada → salida** | `M → H(M)`: **huella de longitud fija** | `(M, K) → T`: **etiqueta de autenticación** pequeña | El **firmante usa su clave privada**; el **receptor verifica con la pública** |
-| **Si cambia el mensaje** | **Cambia su hash** | — | — |
+| **Si cambia el mensaje** | **Cambia su hash** | La **etiqueta `T` deja de coincidir** | La **verificación de la firma falla** |
 | **Limitación** | **Un atacante que modifique `M` también puede calcular un nuevo hash** | **No oculta `M`** (no cifra) | **No cifra el mensaje** |
 | **Permite comprobar** | (huella del contenido) | **Integridad** y **autenticidad entre quienes conocen `K`** | **Integridad**, **autenticidad** y **aportar evidencia sobre el firmante** |
 
@@ -855,14 +772,8 @@ Cada entidad tiene **un par de claves relacionadas matemáticamente**:
 
 ### 4.9 Firma digital paso a paso (46/50)
 
-```
- Alice                                                      Bob
- 1. H(M)                                                     
- 2. S = Sign_{K_priv^A}( H(M) )
- 3. envía  M + S  ──────────────────────────────────────────►
-                                           4. calcula H(M) del mensaje recibido
-                                           5. verifica S con K_pub^A
-```
+![Firma digital paso a paso](img1/diap46.png)
+*Diapositiva 46: Firma digital paso a paso*
 
 | Paso | Qué ocurre |
 |------|-----------|
@@ -887,17 +798,15 @@ Cada entidad tiene **un par de claves relacionadas matemáticamente**:
 - Una **Autoridad de Certificación (CA)** **emite y firma** certificados.
 - **El sistema valida la cadena hasta alcanzar una CA raíz que ya considera de confianza.**
 
-```
- Certificado del servidor
-          ▲  firmado por
-   CA intermedia
-          ▲  firmada por
- CA raíz de confianza   ← ya está en el sistema
-```
+![Cadena de confianza](img1/diap47.png)
+*Diapositiva 47: Cadena de confianza*
 
 Estándar: **ITU-T X.509**.
 
 ### 4.11 TLS: un canal seguro (48/50)
+
+![Sin protección frente a TLS](img1/diap48.png)
+*Diapositiva 48: Sin protección frente a TLS*
 
 > **TLS** (*Transport Layer Security*): protocolo que permite **establecer un canal seguro entre dos aplicaciones** que se comunican.
 
@@ -917,16 +826,11 @@ Referencia: **TLS 1.3 — RFC 9846**.
 
 - **HTTP** (*Hypertext Transfer Protocol*): protocolo de aplicación para intercambiar información entre **cliente web y servidor web** (se estudia con detalle en el **Tema 5**).
 
-```
- HTTPS = HTTP protegido mediante TLS
- Navegador ──[ HTTP (información de la aplicación web) ]──► Servidor web
-                 └────── protegido por TLS ──────┘
-```
+![HTTPS](img1/diap49.png)
+*Diapositiva 49: HTTPS*
 
 - Al acceder a `https://www.ejemplo.es`, **el intercambio HTTP se realiza mediante una comunicación protegida**.
 - **Para una conexión HTTPS, TLS permite que el cliente autentique al servidor y que la información intercambiada disponga de confidencialidad e integridad.**
-
----
 
 ---
 
