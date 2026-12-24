@@ -4,8 +4,10 @@
 Basado en las diapositivas del Prof. Óscar Adamuz Hinojosa (curso 2026–2027).
 
 > **Cómo usar este resumen**
-> - Las secciones siguen el orden del tema. Cada concepto se explica **una sola vez**; el cuadro comparativo final (§9) los junta para memorizar.
-> - **(COMPL.)** = el profesor lo marca como *complementario* en las diapositivas (menos prioritario, pero cae en preguntas de comprensión).
+> - Las secciones siguen el orden del tema; el cuadro por generación (§9) y el test (§10) sirven para repasar.
+> - Las figuras son de las diapositivas; para verlas, la carpeta `img/` debe estar junto a este archivo.
+> - **⚠️ Ojo** = algo de una diapositiva que no cuadra o se presta a confusión.
+> - **(COMPL.)** = marcado como *complementario* en las diapositivas (frente a **BÁSICO**).
 > - **(Ampliación)** = información que **no** está en las diapositivas, añadida para entender mejor el porqué. No la tomes como "lo que dijo el profesor".
 > - Al final: test de repaso (§10).
 
@@ -59,6 +61,9 @@ Usuario A ──► RED DE ACCESO ──► RED TRONCAL (NÚCLEO) ──► RED 
 
 ### 1.1 Red de acceso de abonados fijos (COMPL.)
 
+![Red de acceso de abonados fijos](img/diap06.jpg)
+*Diapositiva 6: Red de acceso de abonados fijos*
+
 Tres tramos:
 
 1. **Abonado**: punto donde se origina o termina la comunicación (vivienda, empresa, local).
@@ -75,6 +80,9 @@ Evolución del medio de acceso (COMPL.):
 
 ### 1.2 Red troncal fija: centrales local y de tránsito
 
+![Centrales locales y de tránsito](img/diap19.jpg)
+*Diapositiva 19: Centrales locales y de tránsito*
+
 | Central | Función |
 |---------|---------|
 | **Local (de abonado)** | Conecta los abonados de una zona. Es el **primer punto de conmutación**: permite pasar de los **bucles de abonado** a la red troncal |
@@ -83,6 +91,9 @@ Evolución del medio de acceso (COMPL.):
 > **Por qué existen las de tránsito:** evitan tener que conectar cada central local con todas las demás (malla completa).
 
 ### 1.3 Jerarquía clásica de la red troncal fija
+
+![Jerarquía clásica de la red troncal](img/diap20.jpg)
+*Diapositiva 20: Jerarquía clásica de la red troncal*
 
 De arriba (internacional) a abajo (abonado):
 
@@ -95,16 +106,16 @@ De arriba (internacional) a abajo (abonado):
 | **Central local (abonado)** | Nivel urbano/local: conecta los bucles de abonado; primer nivel de conmutación |
 | **Abonados** | Hogares y empresas; conexión por par de cobre, fibra, etc. |
 
-Además de los enlaces jerárquicos hay **enlaces transversales** entre centrales del mismo nivel (la figura distingue "enlaces de la red troncal" e "interconexión con otras redes").
+Además de los enlaces jerárquicos hay **enlaces transversales** entre centrales del mismo nivel. La figura señala además la **central tándem**, que hace de **tránsito entre centrales locales**. Las líneas discontinuas representan la interconexión con otras redes.
+
+> **⚠️ Ojo:** el nivel **primario** aparece en la leyenda derecha de la figura, pero no en la pirámide de la izquierda.
 
 ### 1.4 Interconexión entre operadores
 
-Recorrido de una llamada entre abonados de operadores distintos:
+![Interconexión entre operadores](img/diap21.jpg)
+*Diapositiva 21: Interconexión entre operadores*
 
-```
-Abonado A → central local A → central(es) de tránsito A → PUNTO DE INTERCONEXIÓN
-          → central(es) de tránsito B → central local B → Abonado B
-```
+Recorrido de una llamada entre abonados de operadores distintos:
 
 Cada operador tiene su propia red troncal; se unen en el **punto de interconexión entre operadores**.
 
@@ -114,40 +125,64 @@ Cada operador tiene su propia red troncal; se unen en el **punto de interconexi�
 
 ### 2.1 Principios comunes
 
+![El territorio dividido en celdas](img/diap08.jpg)
+*Diapositiva 8: El territorio dividido en celdas*
+
 - El territorio se divide en **celdas**; cada celda tiene **una estación base** que da cobertura radio a los terminales de esa zona y los comunica con el resto de la red.
 - **¿Por qué varias celdas?** Una sola estación base no cubre todo el territorio. Las celdas se **solapan parcialmente** para extender cobertura y permitir que el usuario **se desplace manteniendo el servicio**.
-- Tres problemas que la red debe resolver por el solapamiento:
+- Tres cuestiones que la red debe resolver:
 
-| Problema | Solución |
-|----------|----------|
-| Cobertura solapada (incluso de **varios operadores** en la misma zona) | Solapar celdas del mismo operador para mantener la cobertura al moverse |
-| El terminal debe **distinguir las celdas** que recibe | Cada celda tiene **identificadores** que la reconocen y diferencian |
-| Muchos usuarios comparten la estación base | **Técnicas de acceso múltiple y multiplexación** reparten los recursos radio |
+| Cuestión | Cómo se resuelve |
+|----------|------------------|
+| El usuario **se mueve** | Celdas del mismo operador **parcialmente solapadas** (en una zona pueden coexistir además celdas de otros operadores) |
+| El terminal recibe **varias celdas** y debe distinguirlas | Cada celda tiene **identificadores** |
+| **Muchos usuarios** comparten una estación base | **Acceso múltiple y multiplexación** reparten los recursos radio |
 
 ### 2.2 Terminología por generación (se repite el patrón *terminal – estación base – controlador*)
 
-| Generación | Terminal | Estación base | Controlador | Acceso al núcleo |
+![Acceso GSM](img/diap10.jpg)
+*Diapositiva 10: Acceso GSM*
+
+![Acceso UMTS](img/diap12.jpg)
+*Diapositiva 12: Acceso UMTS*
+
+![Acceso LTE](img/diap14.jpg)
+*Diapositiva 14: Acceso LTE*
+
+![Acceso 5G](img/diap16.jpg)
+*Diapositiva 16: Acceso 5G*
+
+| Generación | Terminal | Estación base | Controlador | Red de acceso e interfaz con el núcleo |
 |-----------|----------|---------------|-------------|------------------|
-| **2G GSM** | **MS** (*Mobile Station*) | **BTS** (*Base Transceiver Station*) | **BSC** (*Base Station Controller*): controla varias BTS; punto de conexión con la red troncal | BSS = BTS + BSC |
-| **3G UMTS** | **UE** (*User Equipment*): sustituye a MS; incluye terminal e identidad del abonado | **Node B** (equivale a la BTS) | **RNC** (*Radio Network Controller*): equivale al BSC pero con **más funciones** de control radio y movilidad | UTRAN = Node B + RNC |
-| **4G LTE** | **UE** | **eNodeB**: asume **más funciones de control** | **No hay** (desaparece el RNC) | eNodeB → núcleo directamente |
-| **5G** | **UE** | **gNB** (*next generation Node B*): equivale al eNodeB, adaptado a 5G NR | **No hay** (igual que LTE) | gNB → 5G Core |
+| **2G GSM** | **MS** (*Mobile Station*) | **BTS** (*Base Transceiver Station*) | **BSC** (*Base Station Controller*): controla varias BTS; punto de conexión con la red troncal | BSS = BTS + BSC; interfaz **A** (voz) |
+| **3G UMTS** | **UE** (*User Equipment*): sustituye a MS; incluye terminal e identidad del abonado | **Node B** (equivale a la BTS) | **RNC** (*Radio Network Controller*): equivale al BSC pero con **más funciones** de control radio y movilidad | UTRAN = Node B + RNC; interfaz **Iu** |
+| **4G LTE** | **UE** | **eNodeB**: asume **más funciones de control** | **No hay** (desaparece el RNC) | eNodeB → EPC directamente; interfaz **S1** |
+| **5G** | **UE** | **gNB** (*next generation Node B*): equivale al eNodeB, adaptado a 5G NR | **No hay** (igual que LTE) | NG-RAN: gNB → 5G Core; interfaz **NG** |
 
 > **Regla mnemotécnica:** 2G *BTS/BSC* → 3G *Node B/RNC* → 4G *eNodeB* (sin controlador) → 5G *gNB* (sin controlador). Las funciones del controlador se absorben en la estación base: **red de acceso más simple**.
 
 ### 2.3 Acceso radio: cómo se reparte el medio entre usuarios
 
 #### GSM (2G): FDMA + TDMA
+
+![FDMA y TDMA](img/diap11.jpg)
+*Diapositiva 11: FDMA y TDMA*
 - **FDMA** (*Frequency Division Multiple Access*): el espectro se divide en **canales de frecuencia** (portadoras) de **200 kHz**, usables por distintos usuarios o celdas.
 - **TDMA** (*Time Division Multiple Access*): cada canal se divide en **8 ranuras temporales** (*time slots*, 0–7) asignables a distintos usuarios. Trama GSM ≈ **4,615 ms**; ranura ≈ **577 µs**.
 - Usuarios separados por **frecuencia y ranura temporal**.
 
 #### UMTS (3G): WCDMA
-- *Wideband Code Division Multiple Access*: **varios usuarios transmiten a la vez y en la misma banda de frecuencia**; cada comunicación usa **un código distinto**.
+
+![WCDMA](img/diap13.jpg)
+*Diapositiva 13: WCDMA*
+- *Wideband Code Division Multiple Access*: **varios usuarios transmiten a la vez y en la misma banda de frecuencia**; cada comunicación usa **un código distinto**. La banda de UMTS es de **≈5 MHz**.
 - Las señales llegan **superpuestas** al receptor; este **conoce el código** de la comunicación que quiere y lo usa para identificarla y separarla de las demás.
 - Contraste: GSM separa por frecuencias y ranuras; **WCDMA separa por códigos**.
 
 #### LTE (4G): OFDMA, SC-FDMA y MIMO
+
+![OFDMA, SC-FDMA y MIMO](img/diap15.jpg)
+*Diapositiva 15: OFDMA, SC-FDMA y MIMO*
 
 | Elemento | Enlace | Idea |
 |----------|--------|------|
@@ -158,6 +193,12 @@ Cada operador tiene su propia red troncal; se unen en el **punto de interconexi�
 *(Ampliación)* La menor variación de potencia (bajo PAPR) del SC-FDMA permite amplificadores más eficientes en el móvil → **ahorra batería**; por eso no se usa OFDMA en el uplink.
 
 #### 5G NR (*New Radio*) (COMPL.)
+
+![Numerología y espectro](img/diap17.jpg)
+*Diapositiva 17: Numerología y espectro*
+
+![Beamforming y Massive MIMO](img/diap18.jpg)
+*Diapositiva 18: Beamforming y Massive MIMO*
 - **OFDMA con numerología flexible**: separación entre subportadoras de **15, 30 o 60 kHz**; cuanto mayor es la separación, **más corto es el símbolo OFDM** (≈66,7 µs, ≈33,3 µs, ≈16,7 µs respectivamente). 5G NR **adapta** la numerología al servicio.
 - **Uso flexible del espectro**:
 
@@ -175,6 +216,9 @@ Cada operador tiene su propia red troncal; se unen en el **punto de interconexi�
 
 ### 3.1 GSM (2G): núcleo de circuitos orientado a voz
 
+![Núcleo GSM](img/diap22.jpg)
+*Diapositiva 22: Núcleo GSM*
+
 Núcleo organizado alrededor de la **MSC**, apoyada en bases de datos y funciones auxiliares:
 
 | Elemento | Función |
@@ -185,14 +229,16 @@ Núcleo organizado alrededor de la **MSC**, apoyada en bases de datos y funcione
 | **AuC** (*Authentication Centre*) | **Autenticación** del abonado; contribuye a la seguridad |
 | **EIR** (*Equipment Identity Register*) | Información sobre los **terminales**: autorizados, no autorizados o con restricciones |
 | **SMSC** (*Short Message Service Centre*) | Servicio de **SMS**: recibe, almacena y reenvía mensajes |
-| **BSS** (BTS + BSC) | Conecta el acceso con el núcleo |
 
 - A través de la MSC, GSM se comunica con la **PSTN** (*Public Switched Telephone Network*, red telefónica pública conmutada) u otras redes.
-- Interfaces que aparecen en la figura: **Um** (MS–BTS, radio), **Abis** (BTS–BSC), **A** (BSC–MSC).
+- El **BSS** (BTS + BSC) es la red de acceso que conecta con la MSC.
 
 > **Memoriza HLR vs VLR:** HLR = "casa" (datos **permanentes**); VLR = "visitante" (datos **temporales** de la zona donde está ahora).
 
 ### 3.2 GPRS (2.5G): aparece la conmutación de paquetes
+
+![GPRS: circuitos y paquetes](img/diap24.jpg)
+*Diapositiva 24: GPRS: circuitos y paquetes*
 
 GPRS (*General Packet Radio Service*) **no sustituye** al núcleo GSM: **conviven dos dominios** → circuitos para voz, paquetes para datos.
 
@@ -202,16 +248,14 @@ GPRS (*General Packet Radio Service*) **no sustituye** al núcleo GSM: **convive
 | **SGSN** (*Serving GPRS Support Node*) | Atiende al usuario dentro de la red móvil para el tráfico de datos; gestiona **movilidad y transporte** de paquetes |
 | **GGSN** (*Gateway GPRS Support Node*) | **Pasarela** entre la red GPRS y las **redes externas de datos** (Internet, redes IP) |
 
-*(Ampliación)* En la figura aparecen las interfaces **Gb**, **Gn** y **Gi**: según el estándar, Gb une el acceso con el SGSN, Gn une SGSN y GGSN, y Gi une el GGSN con las redes externas.
+Interfaces de la figura: **Um** (MS–BTS, radio), **Abis** (BTS–BSC), **A** (BSC–MSC), **E1/T1** (MSC–PSTN) y, en datos, **Gb**, **Gn** y **Gi**.
+
+> **⚠️ Ojo:** la figura pone Gb entre BSC y PCU, Gn entre PCU y SGSN, y Gi entre SGSN y GGSN. *(Ampliación)* En el estándar, **Gb** une PCU–SGSN, **Gn** une SGSN–GGSN y **Gi** une GGSN–redes externas.
 
 ### 3.3 UMTS (3G): dos dominios, CS y PS
 
-```
-                    ┌── CS (circuitos, voz):   MSC → GMSC → PSTN / redes de voz
-UTRAN (Node B+RNC) ─┤
-                    └── PS (paquetes, datos):  SGSN → GGSN → Internet / redes IP
-         HLR / AuC (abonados y autenticación) comunes a ambos
-```
+![Núcleo UMTS](img/diap26.jpg)
+*Diapositiva 26: Núcleo UMTS*
 
 | Dominio | Elementos | Función |
 |---------|-----------|---------|
@@ -221,6 +265,9 @@ UTRAN (Node B+RNC) ─┤
 - UMTS mantiene ambos dominios y **adapta la arquitectura a UTRAN**. **El núcleo totalmente de paquetes llega con LTE.**
 
 ### 3.4 LTE (4G): Evolved Packet Core (EPC)
+
+![Evolved Packet Core](img/diap28.jpg)
+*Diapositiva 28: Evolved Packet Core*
 
 LTE **elimina la separación CS/PS**: el **EPC** es un núcleo **íntegramente de conmutación de paquetes** que además **separa claramente plano de control y plano de usuario**.
 
@@ -234,30 +281,46 @@ LTE **elimina la separación CS/PS**: el **EPC** es un núcleo **íntegramente d
 
 Interfaces de la figura: **LTE-Uu** (UE–eNodeB), **S1-MME** (eNodeB–MME, control), **S1-U** (eNodeB–S-GW, usuario), **S11** (MME–S-GW), **S6a** (MME–HSS), **S5** (S-GW–P-GW), **Gx** (P-GW–PCRF), **SGi** (P-GW–Internet).
 
+> **⚠️ Ojo:** la figura dibuja además **S8** desde el P-GW hacia redes de otros operadores. *(Ampliación)* En el estándar, S8 es la versión de S5 en itinerancia (S-GW de la red visitada – P-GW de la red propia).
+
 > **Qué cambia respecto a 3G:** desaparece el dominio de circuitos; SGSN/GGSN se sustituyen por S-GW/P-GW; aparece el MME para el control; voz y datos viajan como paquetes.
 
 ### 3.5 5G: despliegues, servicios y 5G Core
 
 #### NSA vs SA (COMPL.)
 
+![Despliegues NSA y SA](img/diap30.jpg)
+*Diapositiva 30: Despliegues NSA y SA*
+
 | | **NSA** (*Non-Standalone*) | **SA** (*Standalone*) |
 |--|---------------------------|-----------------------|
 | Acceso | 5G NR **apoyado en LTE** (coordinación con un eNB LTE) | 5G NR (gNB) |
 | Núcleo | **EPC** (4G) | **5G Core** |
-| Control | **Parte del control depende de LTE** | Acceso 5G + núcleo 5G → **despliegue 5G completo** |
+| Control | **Parte del control depende de LTE** | No depende de LTE |
+| Resultado | 5G NR apoyado en LTE/EPC | **Despliegue 5G completo** |
 
 #### Adaptación a distintos servicios: slices y edge (COMPL.)
 
+![Slices y edge computing](img/diap31.jpg)
+*Diapositiva 31: Slices y edge computing*
+
 | Slice | Servicio | Características |
 |-------|----------|-----------------|
-| **eMBB** (*enhanced Mobile Broadband*) | Banda ancha móvil mejorada | Alta tasa de datos, gran ancho de banda, buena capacidad |
-| **URLLC** (*Ultra-Reliable Low-Latency Communications*) | Comunicaciones fiables y de baja latencia | Latencia baja, alta fiabilidad (p. ej. control industrial, vehículos) |
-| **mMTC** (*massive Machine-Type Communications*) | IoT masivo | Gran densidad de dispositivos, tráfico esporádico, bajo consumo |
+| **eMBB** (*enhanced Mobile Broadband*) | Banda ancha móvil mejorada | Altas tasas de datos, mayor ancho de banda, **menor sensibilidad al retardo** |
+| **URLLC** (*Ultra-Reliable Low-Latency Communications*) | Comunicaciones ultra fiables y de baja latencia | Baja latencia, alta fiabilidad, **recursos dedicados**, **tráfico periódico** (robots, industria) |
+| **mMTC** (*massive Machine-Type Communications*) | IoT masivo | Muchos dispositivos, bajo consumo, **baja tasa de datos**, latencia poco exigente |
 
 - **Network slicing**: cada slice usa **recursos radio y de red adaptados** a su servicio (recursos OFDMA diferentes para eMBB, URLLC, mMTC).
+- **Bloque de recursos** según la figura: **12 subportadoras (180 kHz)** y slot de **0,5 ms**.
+
+> **⚠️ Ojo:** esas cifras son las de LTE. *(Ampliación)* En 5G NR dependen de la numerología: con 15 kHz, 180 kHz y slot de 1 ms; con 30 kHz, 360 kHz y slot de 0,5 ms. Conviene preguntárselo al profesor.
+
 - **Edge Computing / MEC** (*Multi-access Edge Computing*): parte del **procesamiento se acerca al gNB** (servidores cerca de la estación base) → **menor latencia** y menos carga en la red troncal. Contraste: procesar en la red troncal/nube da más capacidad de cómputo y alcance, pero **mayor latencia**.
 
 #### Funciones del 5G Core
+
+![Arquitectura del 5G Core](img/diap32.jpg)
+*Diapositiva 32: Arquitectura del 5G Core*
 
 **Separa plano de control y de usuario.** Las funciones son **servicios de red especializados**, no nodos rígidos:
 
@@ -278,15 +341,23 @@ Interfaces de la figura: **LTE-Uu** (UE–eNodeB), **S1-MME** (eNodeB–MME, con
 
 #### SBA: arquitectura basada en servicios (COMPL.)
 
+![Interfaces frente a servicios](img/diap36.jpg)
+*Diapositiva 36: Interfaces frente a servicios*
+
 | | Basada en interfaces (punto a punto) | **SBA** (*Service-Based Architecture*) |
 |--|---------------------------------------|----------------------------------------|
-| Modelo | Cada par de funciones se conecta con una **interfaz específica** (N8, N10, N11, N12…) | Las funciones **ofrecen y consumen servicios** mediante **APIs** sobre una **interfaz basada en servicios (SBI)** común |
+| Modelo | Las funciones que se comunican lo hacen por una **interfaz punto a punto específica** (N8, N10, N11, N12…) | Las funciones **ofrecen y consumen servicios** mediante **APIs** sobre una **interfaz basada en servicios (SBI)** común |
 | Tecnología | — | **HTTP/2, REST** |
 | Ventaja | — | Funciones que se **descubren (NRF)**, ofrecen servicios e interactúan entre sí → **flexibilidad** |
 
-Las interfaces **N2** (gNB–AMF), **N3** (gNB–UPF), **N4** (SMF–UPF) y **N6** (UPF–Internet) conectan acceso, plano de usuario y redes externas (según el estándar, referencias de la figura).
+Interfaces de la figura: **N2** (gNB–AMF), **N3** (gNB–UPF), **N4** (SMF–UPF), **N6** (UPF–Internet), **N7** (SMF–PCF), **N8** (AMF–UDM), **N10** (SMF–UDM), **N11** (AMF–SMF), **N12** (AMF–AUSF) y **N15** (SMF–AF).
+
+> **⚠️ Ojo:** *(Ampliación)* en el estándar 3GPP, **N15** une **AMF–PCF**, y la AF se conecta con la PCF por **N5**; no coincide con la figura.
 
 #### NFV y SDN (COMPL.)
+
+![NFV y SDN](img/diap37.jpg)
+*Diapositiva 37: NFV y SDN*
 
 | | **NFV** (*Network Functions Virtualization*) | **SDN** (*Software Defined Networking*) |
 |--|---------------------------------------------|------------------------------------------|
@@ -311,6 +382,9 @@ Las interfaces **N2** (gNB–AMF), **N3** (gNB–UPF), **N4** (SMF–UPF) y **N6
 
 ## 4. Red inteligente
 
+![Arquitectura de la red inteligente](img/diap38.jpg)
+*Diapositiva 38: Arquitectura de la red inteligente*
+
 **Problema:** ¿cómo introducir **nuevos servicios** sin modificar la lógica de conmutación de **todas** las centrales?
 **Solución:** **separar la lógica del servicio de la conmutación**. Es **complementaria** a la red que transporta y conmuta.
 
@@ -320,25 +394,26 @@ Las interfaces **N2** (gNB–AMF), **N3** (gNB–UPF), **N4** (SMF–UPF) y **N6
 | **SCP** (*Service Control Point*) | Contiene y **ejecuta la lógica del servicio**: recibe la consulta del SSP, aplica reglas y **devuelve una decisión** |
 | **SDP** (*Service Data Point*) | **Almacena los datos** que usan los servicios; el SCP lo consulta (usuario, destino, ubicación…) |
 
-```
-Usuario ──llamada──► SSP ──consulta (señalización IN)──► SCP ◄──► SDP
-                      ▲                                    │
-                      └────────── decisión ◄───────────────┘
-                      │
-                      └──llamada (voz)──► Red de transporte ──► Destino
-```
-
 - **Ejemplo del profesor:** marcar un mismo número especial, como el **091**, puede llevar a **destinos distintos según la ubicación del llamante**. Otro ejemplo de la figura: **servicio prepago**.
 - **Integración en 2G:** la **MSC actúa también como SSP**; el tráfico de voz sigue el camino normal y la señalización de red inteligente va al SCP/SDP.
+
+![Red inteligente en 2G](img/diap40.jpg)
+*Diapositiva 40: Red inteligente en 2G*
+> **⚠️ Ojo:** en la figura de 2G las dos flechas MSC–SCP ponen «consulta» y el globo «decide cómo continuar» está sobre la PSTN. Quien **decide** es el **SCP**, que responde a la MSC/SSP.
+
 - **Ventaja:** servicios **introducidos o modificados de forma centralizada**.
 
 ---
 
 ## 5. IMS (IP Multimedia Subsystem)
 
+![De circuitos a IMS](img/diap41.jpg)
+*Diapositiva 41: De circuitos a IMS*
+
 **Motivación:** en 2G/3G la voz se apoyaba en un **dominio de circuitos**; en 4G/5G todo es IP, así que hace falta un sistema que dé **control de voz y servicios multimedia sobre IP**.
 
 - IMS **controla sesiones y servicios**; **no transporta** los paquetes. **Complementa** al acceso y al núcleo (EPC / 5G Core), que dan la conectividad IP.
+- IMS **se introdujo en la evolución de 3G** y continúa en 4G y 5G.
 - Servicios: **voz (VoLTE / VoNR)**, **vídeo (videollamadas)**, **mensajería, presencia**, comunicaciones multimedia.
 
 | Elemento | Función |
@@ -349,7 +424,12 @@ Usuario ──llamada──► SSP ──consulta (señalización IN)──► S
 | **AS** (*Application Server*) | **Ejecuta la lógica de los servicios** (voz, mensajería, presencia, multimedia) |
 | **HSS** | Información del abonado y servicios. **No es exclusivo de IMS**: en LTE da datos al EPC **y** a IMS. En 5G Core esa gestión evoluciona hacia **UDM** |
 
+Interfaces de la figura: **Mw** (entre los CSCF), **ISC** (S-CSCF–AS) y **Cx/Dx** (S-CSCF–HSS).
+
 ### Cómo se combinan red móvil e IMS (3 pasos)
+
+![IMS integrado con LTE](img/diap42.jpg)
+*Diapositiva 42: IMS integrado con LTE*
 
 1. **La red móvil da conectividad IP** (LTE: eNodeB + EPC; el tráfico pasa por S-GW y P-GW; en 5G, 5G Core + UPF).
 2. **IMS controla la sesión**: sobre esa conectividad IP el usuario intercambia **señalización SIP** con P-CSCF → I-CSCF → S-CSCF (establecer, modificar, finalizar sesiones).
@@ -363,11 +443,17 @@ Usuario ──llamada──► SSP ──consulta (señalización IN)──► S
 
 ### 6.1 Internet: una red de redes
 
+![Internet, red de redes](img/diap45.jpg)
+*Diapositiva 45: Internet, red de redes*
+
 - Internet **no pertenece a una única organización**: es el resultado de **interconectar muchas redes IP independientes** (hogar, empresa, campus, servicios).
 - Los **routers** permiten que los paquetes pasen de una red a otra hasta llegar a la red de destino.
 - **ISP** (*Internet Service Provider*): proveedor que **conecta las redes de sus usuarios con otras redes**, permitiendo alcanzar destinos fuera de la red local.
 
 ### 6.2 LAN y WAN
+
+![LAN y WAN](img/diap46.jpg)
+*Diapositiva 46: LAN y WAN*
 
 | | **LAN** (*Local Area Network*) | **WAN** (*Wide Area Network*) |
 |--|-------------------------------|-------------------------------|
@@ -375,6 +461,9 @@ Usuario ──llamada──► SSP ──consulta (señalización IN)──► S
 | Qué conecta | Dispositivos (PC, portátiles, móviles, impresoras, servidores, punto de acceso Wi-Fi) | **Varias LAN** (oficina, universidad, empresa, centro de datos) mediante enlaces y routers |
 
 ### 6.3 Switch vs router (pregunta clásica)
+
+![Switch y router](img/diap47.jpg)
+*Diapositiva 47: Switch y router*
 
 | | **Switch** | **Router** |
 |--|-----------|-----------|
@@ -386,6 +475,9 @@ Usuario ──llamada──► SSP ──consulta (señalización IN)──► S
 - Si el destino está **fuera de la red local de origen**, el tráfico **debe pasar por un router**.
 
 ### 6.4 De nuestra LAN a Internet (5 tramos)
+
+![De la LAN a Internet](img/diap48.jpg)
+*Diapositiva 48: De la LAN a Internet*
 
 | # | Tramo | Qué hay |
 |---|-------|---------|
@@ -399,6 +491,9 @@ Usuario ──llamada──► SSP ──consulta (señalización IN)──► S
 
 ### 6.5 Firewall y servidor
 
+![Firewall y servidor](img/diap49.jpg)
+*Diapositiva 49: Firewall y servidor*
+
 | | **Firewall** | **Servidor** |
 |--|-------------|--------------|
 | Función | **Controla y protege** el tráfico de una red: analiza el que entra y sale y aplica **reglas de seguridad** para **permitir o bloquear** comunicaciones | **Proporciona servicios** a otros dispositivos (web, correo, vídeo/streaming, DNS…) |
@@ -408,15 +503,21 @@ Resumen de equipos: **switch** conecta dispositivos de una LAN (tramas) · **rou
 
 ### 6.6 Cómo se organizan e interconectan los ISP
 
+![Organización de los ISP](img/diap50.jpg)
+*Diapositiva 50: Organización de los ISP*
+
 Estructura **jerárquica en tres niveles**:
 
 | Nivel | Qué son |
 |-------|---------|
 | **Redes globales (backbones)** | Operadores de gran tamaño con presencia internacional; **interconectan las redes globales** entre sí y llevan el tráfico entre regiones del mundo |
 | **Redes regionales o nacionales** | Operadores que cubren un país o región; se conectan entre sí y con los backbones; transportan el tráfico entre los distintos ISP de acceso |
-| **ISP de acceso** | Conectan las redes de los **usuarios finales** (hogares, empresas, centros educativos) a Internet; se conectan a un operador regional o nacional |
+| **ISP de acceso** | Conectan las redes de los **usuarios finales** (hogares, empresas, centros educativos) a Internet mediante **xDSL, fibra, cable, 4G/5G**…; se conectan a un operador regional o nacional |
 
 ### 6.7 Tránsito, peering e IXP (COMPL.)
+
+![Tránsito, peering e IXP](img/diap51.jpg)
+*Diapositiva 51: Tránsito, peering e IXP*
 
 | Concepto | Definición |
 |----------|------------|
@@ -424,22 +525,21 @@ Estructura **jerárquica en tres niveles**:
 | **Peering** | **Dos redes se conectan directamente** para intercambiar el tráfico destinado a sus respectivas redes; **evita pasar por un proveedor de tránsito** |
 | **IXP** (*Internet Exchange Point*) | **Infraestructura común** donde **múltiples redes** se conectan e intercambian tráfico; **facilita el peering** entre ISP y proveedores de contenido |
 
-*(Ampliación)* Regla práctica: el tránsito normalmente implica **pago** por llegar a "todo Internet"; el peering es un acuerdo directo para llegar **solo a las redes del otro**.
+La figura marca el tránsito como **de pago** y el peering como **conexión directa**. *(Ampliación)* El peering solo da acceso a las redes del otro (y de sus clientes), no a todo Internet.
 
 ### 6.8 El camino completo: de casa a un servidor
 
-```
-1 Dispositivo        2 LAN             3 Red de           4 ISP             5 Interconexión      6 Red destino       7 Servidor
-  del usuario   ───►    (switch/    ───►  acceso     ───►  (proveedor   ───►  entre redes   ───►  (proveedor del ───► o servicio
-  genera la             router            (FTTH/xDSL)        de Internet)       (peering / tránsito   servicio: nube,
-  petición              doméstico)                                              / IXP)               empresa…)
-```
+![De casa a un servidor](img/diap52.jpg)
+*Diapositiva 52: De casa a un servidor*
 
 - La petición atraviesa **varias redes** hasta el servidor; **la ruta de vuelta puede ser distinta** de la de ida.
 
 ---
 
 ## 7. Convergencia telefonía–Internet
+
+![Convergencia hacia IP](img/diap53.jpg)
+*Diapositiva 53: Convergencia hacia IP*
 
 - **Antes:** redes **separadas** y orientadas a voz: telefonía fija (PSTN) y móvil 2G/3G con **centrales/MSC y conmutación de circuitos** (+ red inteligente para servicios de valor añadido).
 - **Evolución:** migración hacia **redes de paquetes IP**: GPRS/UMTS (primeros datos por paquetes) → LTE/4G (banda ancha móvil IP) → 5G (más capacidad y servicios avanzados IP).
