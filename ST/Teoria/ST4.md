@@ -71,6 +71,8 @@ Pregunta de partida: *¿qué tiene que ocurrir en la red para que alguien reciba
 
 ## 1.2 Del usuario a la red: funciones del terminal (4/107 · COMPL.)
 
+![Funciones del terminal: captura, códec, comunicaciones y red](img2/s04.png)
+
 Cuando hacemos una llamada o videollamada, **el terminal prepara nuestra voz e imagen para transmitirlas**:
 
 | # | Función | Qué hace |
@@ -128,6 +130,8 @@ Para compensar el jitter, el terminal usa un **búfer de reproducción**: **memo
 
 ## 2.1 Señalización y transporte de información (8/107 · BÁSICO)
 
+![Plano de control y plano de usuario](img2/s08.png)
+
 | Plano | Función |
 |-------|---------|
 | **Plano de control (señalización)** | **Identifica y localiza a los usuarios**, **establece y libera comunicaciones** y **gestiona los recursos necesarios** |
@@ -137,16 +141,7 @@ Para compensar el jitter, el terminal usa un **búfer de reproducción**: **memo
 
 ## 2.2 El teléfono analógico y el bucle de abonado (9/107 · COMPL.)
 
-```
- TELÉFONO ANALÓGICO (domicilio)                    CENTRAL LOCAL
- ┌──────────────────────────┐   bucle de abonado   ┌────────────────────────────┐
- │ Micrófono → señal eléctrica│  (par de dos hilos)  │ Interfaz de línea de abonado│
- │   de transmisión (voz)    │═════════════════════►│ · Alimenta el bucle (≈ −48 V)│
- │ Circuito híbrido          │   (par de cobre,     │ · Detecta colgado/descolgado │
- │ Auricular ← señal de      │  cientos de m hasta  │ · Separa voz (híbrido)       │
- │   recepción               │◄═════varios km)══════│ Commutación y red (PSTN)     │
- └──────────────────────────┘                      └────────────────────────────┘
-```
+![Teléfono analógico, bucle de abonado y central local](img2/s09.png)
 
 - **Micrófono:** convierte la voz (sonido) en **señal eléctrica de transmisión** (señal analógica).
 - **Auricular:** convierte la señal eléctrica de recepción en sonido.
@@ -155,6 +150,8 @@ Para compensar el jitter, el terminal usa un **búfer de reproducción**: **memo
 - **Interfaz de línea de abonado (en la central):** **alimenta el bucle con corriente continua (típ. −48 V)**, **detecta el estado del terminal (colgado/descolgado)** y **separa la señal de voz (híbrido)**.
 
 ## 2.3 Circuito de conversación y supervisión del terminal (10/107 · COMPL.)
+
+![Circuito de conversación y supervisión colgado/descolgado](img2/s10.png)
 
 | | **Colgado** | **Descolgado** |
 |--|-------------|----------------|
@@ -166,10 +163,12 @@ Para compensar el jitter, el terminal usa un **búfer de reproducción**: **memo
 
 ## 2.4 Marcación por pulsos y por tonos (11/107 · COMPL.)
 
+![Marcación por pulsos y por tonos DTMF](img2/s11.png)
+
 | | **Pulsos (disco decádico)** | **Tonos (DTMF, teclado)** |
 |--|-----------------------------|---------------------------|
 | **Cómo se envía el dígito** | Como **un número de interrupciones del bucle** (el disco **abre y cierra el bucle** por cada pulso) | Con **dos tonos simultáneos** de audio (**doble frecuencia**) |
-| **Temporización típica** | **≈ 60 ms bucle abierto** y **≈ 40 ms cerrado** (**≈ 10 pulsos/s**); **pausa entre dígitos ≈ 250–500 ms** | Tonos de **≈ 40–200 ms** (se mantienen mientras se pulsa) |
+| **Temporización típica** | **≈ 60 ms bucle abierto** y **≈ 40–60 ms cerrado** (**≈ 10 pulsos/s**); **pausa entre dígitos ≈ 250–500 ms** | Tonos de **≈ 40–200 ms** (se mantienen mientras se pulsa) |
 | **Ejemplo** | Dígito **5 → 5 interrupciones** del bucle | Dígito **5 = 770 Hz + 1336 Hz** |
 | **Ventaja** | — | Marcación **más rápida y fiable** |
 
@@ -248,14 +247,7 @@ En telefonía móvil hay que distinguir **suscripción, número telefónico y di
 
 ## 2.9 Señalización de usuario en GSM (16/107 · BÁSICO)
 
-```
-  MS ──Um──► BTS ──── BSC ───BSSAP───► MSC/VLR
-  (móvil)   └──── BSS ────┘      (Base Station System Application Part)
-
-   RR  (Radio Resource)       termina en el BSS
-   MM  (Mobility Management)  ◄════ lógico, extremo a extremo MS ↔ MSC/VLR ════►
-   CM  (Connection Management)◄════ lógico, extremo a extremo MS ↔ MSC/VLR ════►
-```
+![Señalización de usuario en GSM: RR, MM, CM y BSSAP](img2/s16.png)
 
 | Capa | Qué gestiona | Dónde termina |
 |------|--------------|---------------|
@@ -274,13 +266,7 @@ En telefonía móvil hay que distinguir **suscripción, número telefónico y di
 
 ## 2.10 Access Stratum y NAS en 4G (17/107 · BÁSICO)
 
-```
- UE ──Uu──► eNB ──S1-MME──► MME ┄S6a┄► HSS
-                              │ S11
-                            S-GW ──S5/S8── P-GW
- ┌ NAS (Non-Access Stratum): EMM, ESM      ←── extremo a extremo UE ↔ MME ──►
- └ AS  (Access Stratum): RRC (UE↔eNB) · S1AP (eNB↔MME)
-```
+![Access Stratum y NAS en 4G](img2/s17.png)
 
 | Estrato | Protocolo | Función |
 |---------|-----------|---------|
@@ -293,12 +279,7 @@ En telefonía móvil hay que distinguir **suscripción, número telefónico y di
 
 ## 2.11 Access Stratum y NAS en 5G (18/107 · BÁSICO)
 
-```
- UE ──Uu──► gNB ──N2──► AMF ┄Nudm┄► UDM
-                          │ N11
-                         SMF
- NAS: 5GMM, 5GSM          AS: RRC (UE↔gNB) · NGAP (gNB↔AMF)
-```
+![Access Stratum y NAS en 5G](img2/s18.png)
 
 | Estrato | Protocolo | Función |
 |---------|-----------|---------|
@@ -346,14 +327,13 @@ Al marcar un número, la red debe **identificar el destino** y **determinar por 
 | **B** | **Número marcado inicialmente** (llamado inicialmente) |
 | **C** | **Destino final al que se redirige la llamada** cuando hay un **desvío** |
 
-```
- Antes del desvío:      A ──llamada──► B
- Después del desvío:    A ──llamada inicial──► B ──desvío──► C
-```
+![Números A, B y C antes y después del desvío](img2/s21.png)
 
 > La red **puede conservar información sobre B y sobre el motivo del desvío**.
 
 ## 2.15 Encaminamiento de llamadas (22/107 · BÁSICO)
+
+![Encaminamiento de una llamada de B a 9583](img2/s22.png)
 
 **Ejemplo:** llamada **desde la central B** al número **9583**. La **tabla indica el siguiente salto** de la llamada.
 
@@ -373,6 +353,8 @@ Centrales: **A** (prefijo 9581) · **B** (9582) · **C** (9583).
 
 ## 2.16 Desbordamiento y reparto de carga (23/107 · BÁSICO)
 
+![Desbordamiento y reparto de carga](img2/s23.png)
+
 | | **Desbordamiento** | **Reparto de carga** |
 |--|--------------------|----------------------|
 | **Idea** | Si **la ruta principal no está disponible**, se usa **otra ruta de menor prioridad** | **Dos rutas con la misma prioridad** permiten **repartir las llamadas**; la central aplica **un criterio de selección** |
@@ -382,15 +364,23 @@ Centrales: **A** (prefijo 9581) · **B** (9582) · **C** (9583).
 
 > **Prioridad:** **menor número = ruta preferida**.
 
-## 2.17 El circuito de voz y su identificador CIC (25/107 · BÁSICO)
+## 2.17 ISUP: mensajes principales (24/107 · BÁSICO)
+
+> **ISUP** (*ISDN User Part*): protocolo de SS7 que permite a las centrales **coordinar el establecimiento y la liberación de llamadas**.
+
+| Mensaje | Nombre completo | ¿Cuándo se envía y para qué sirve? |
+|---------|-----------------|------------------------------------|
+| **IAM** | *Initial Address Message* | **Al iniciar la llamada.** Solicita su establecimiento e **identifica el destino y el circuito** |
+| **ACM** | *Address Complete Message* | Cuando **se dispone de información suficiente para completar el encaminamiento**. **NO significa que hayan contestado** |
+| **ANM** | *Answer Message* | **Cuando el destinatario responde.** Confirma que **la llamada ha sido atendida** |
+| **REL** | *Release* | Cuando se solicita **liberar la llamada**, por finalización o fallo. **Incluye la causa** |
+| **RLC** | *Release Complete* | **Confirma que el circuito ha sido liberado** |
+
+## 2.18 El circuito de voz y su identificador CIC (25/107 · BÁSICO)
 
 **Escenario de la figura:** Abonado A (Granada, 958 123 456) → Central A → **Central de tránsito** → Central B → Abonado B1 (Madrid, 912 345 678). Otra llamada: Abonado C (Sevilla, 954 222 333) → Central C → tránsito → Central B → B2 (Madrid, 912 555 000).
 
-```
- A ──[Central A]──CIC 37──[Central de tránsito]──CIC 82──[Central B]── B1
-        ISUP IAM (Called 912 345 678, CIC=37)   ISUP IAM (…, CIC=82)
- C ──[Central C]──CIC 51──[Central de tránsito]──CIC 83──[Central B]── B2
-```
+![Circuitos de voz e identificadores CIC](img2/s25.png)
 
 | Enlace | CIC | Estado | Llamada |
 |--------|-----|--------|---------|
@@ -411,19 +401,10 @@ Centrales: **A** (prefijo 9581) · **B** (9582) · **C** (9583).
 
 > **CIC** = *Circuit Identification Code*.
 
-## 2.18 ISUP: mensajes principales (24/107 · BÁSICO)
-
-> **ISUP** (*ISDN User Part*): protocolo de SS7 que permite a las centrales **coordinar el establecimiento y la liberación de llamadas**.
-
-| Mensaje | Nombre completo | ¿Cuándo se envía y para qué sirve? |
-|---------|-----------------|------------------------------------|
-| **IAM** | *Initial Address Message* | **Al iniciar la llamada.** Solicita su establecimiento e **identifica el destino y el circuito** |
-| **ACM** | *Address Complete Message* | Cuando **se dispone de información suficiente para completar el encaminamiento**. **NO significa que hayan contestado** |
-| **ANM** | *Answer Message* | **Cuando el destinatario responde.** Confirma que **la llamada ha sido atendida** |
-| **REL** | *Release* | Cuando se solicita **liberar la llamada**, por finalización o fallo. **Incluye la causa** |
-| **RLC** | *Release Complete* | **Confirma que el circuito ha sido liberado** |
-
 ## 2.19 ISUP: llamada completada (26/107 · BÁSICO)
+
+![Diagrama 2.19](img2/d_isup.png)
+
 
 **Ejemplo:** el abonado B (+34 958 234 567) está disponible y responde. **Central A** (origen) ↔ **Central B** (destino).
 
@@ -448,6 +429,9 @@ Centrales: **A** (prefijo 9581) · **B** (9582) · **C** (9583).
 | **6** | **RLC** | **B libera el circuito** y envía **RLC**, que **confirma la liberación completa de CIC 37**. Al recibir RLC, A da por finalizado el procedimiento. **El circuito vuelve a estar disponible** |
 
 ## 2.20 ISUP: abonado ocupado (27/107 · BÁSICO)
+
+![Diagrama 2.20](img2/d_ocupado.png)
+
 
 **Ejemplo:** la central B detecta que el abonado llamado (+34 958 234 567) **está ocupado**.
 
@@ -566,6 +550,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 
 ## 3.2 Llamada fija: del descolgado a la conversación (34/107 · BÁSICO)
 
+![Diagrama 3.2](img2/d_fija.png)
+
+
 **Ejemplo:** A (Granada, 958 123 456) llama a B (Madrid, 912 345 678). **Se omite la central de tránsito** en el diagrama. **Situación inicial:** ambos teléfonos están **colgados** y sus **bucles de abonado abiertos**.
 
 | Paso | Qué ocurre |
@@ -582,6 +569,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 > **Resumen de la secuencia:** descolgar (cierra bucle) → tono de marcar → dígitos (DTMF/pulsos) → **IAM** → timbre + **ACM** (tono de llamada) → B descuelga → **ANM** → **voz por circuitos**.
 
 ## 3.3 Parada, consulta y continuación: INAP con el número 900 (35/107 · COMPL.)
+
+![Diagrama 3.3](img2/d_900.png)
+
 
 **Ejemplo:** un usuario marca el **900 123 456**; en horario laboral el servicio debe dirigir la llamada al **958 765 432**.
 
@@ -626,6 +616,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 
 ## 4.2 Actualización de localización, paso a paso (37/107 · BÁSICO)
 
+![Diagrama 4.2](img2/d_lu.png)
+
+
 **Ejemplo:** el móvil pasa de **LA-A (VLR antiguo)** a **LA-B (VLR nuevo)** sin llamada activa. Como LA-B depende de **otro VLR**, hay que actualizar **la localización del móvil** y **la referencia al VLR servidor que mantiene el HLR**.
 
 ```
@@ -651,6 +644,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 
 ## 4.3 Llamada entre dos móviles: encaminamiento (38/107 · BÁSICO)
 
+![Diagrama 4.3](img2/d_llamada1.png)
+
+
 **Ejemplo:** el móvil **A (612 111 111)** llama al **B (612 222 222)**. **Mismo operador, MSC diferentes** (MSC A y MSC B). El MSC A debe obtener la información para encaminar hacia el MSC B.
 
 | Paso | Mensaje | Qué ocurre |
@@ -665,6 +661,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 *Referencia:* 3GPP TS 23.018 (llamada GSM); TS 29.002 (SRI/PRN).
 
 ## 4.4 Llamada entre dos móviles: entrega y respuesta (39/107 · BÁSICO)
+
+![Diagrama 4.4](img2/d_llamada2.png)
+
 
 **Continuación:** el MSC B ha recibido el IAM; el **VLR conoce el área de localización de B, pero no su celda exacta** → hay que **buscar** al móvil antes de avisarle.
 
@@ -682,7 +681,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 
 ## 4.5 Llamada entre móviles de distintos operadores (40/107 · BÁSICO)
 
-**Escenario:** **Operador X (red origen)** → **Interconexión entre operadores (ISUP)** → **Operador Y (red destino)**. Móvil A (**622 111 111**) → BSS → MSC (X) → ***Gateway MSC* (Y)** → MSC (Y) → BSS → Móvil B (**622 222 222**). El **HLR de Y** se consulta por **MAP (SRI/PRN)**.
+![Llamada entre móviles de distintos operadores](img2/s40.png)
+
+**Escenario:** **Operador X (red origen)** → **Interconexión entre operadores (ISUP)** → **Operador Y (red destino)**. Móvil A (**612 111 111**) → BSS → MSC (X) → ***Gateway MSC* (Y)** → MSC (Y) → BSS → Móvil B (**622 222 222**). El **HLR de Y** se consulta por **MAP (SRI/PRN)**.
 
 | Paso | Qué ocurre |
 |------|-----------|
@@ -693,13 +694,15 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 
 ## 4.6 Itinerancia entre redes (*roaming*) (41/107 · BÁSICO)
 
+![Roaming: red visitada y red de origen](img2/s41.png)
+
 > **Roaming:** permite al abonado **utilizar una red distinta de la de origen**. El procedimiento de registro **asegura que el abonado está autorizado** y **actualiza su ubicación en el HLR de origen**.
 
 | Elemento | Descripción |
 |----------|-------------|
 | **VPLMN** (*Visited PLMN*) | **Red visitada** (operador V, país visitado): su **MSC/VLR** guarda **registro temporal, datos de contexto y servicios autorizados** |
 | **HPLMN** (*Home PLMN*) | **Red de origen** (operador H, país de origen): su **HLR** guarda **datos de suscripción, IMSI, servicios autorizados y restricciones** (con **AuC**, opcional) |
-| **Interconexión entre operadores** | **MAP sobre SS7**: *Update Location* (IMSI, nueva ubicación) y su respuesta (datos de suscripción, restricciones) |
+| **Interconexión entre operadores** | **MAP sobre SS7**: *Update Location* (IMSI, nueva ubicación) y su respuesta (datos de suscripción, servicios autorizados) |
 
 | Paso | Qué ocurre |
 |------|-----------|
@@ -710,6 +713,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 | **5. Registro completado** | El móvil queda **registrado en la red visitada**; puede **realizar y recibir llamadas, SMS** y otros servicios autorizados |
 
 ## 4.7 Procedimiento de registro en roaming, paso a paso (42/107 · BÁSICO)
+
+![Diagrama 4.7](img2/d_roam.png)
+
 
 **Ejemplo:** un abonado del **operador H** (HPLMN) viaja al extranjero y se registra en la red del **operador V** (VPLMN). **Existe un acuerdo de roaming** entre ambos; **el móvil debe registrarse antes de utilizar los servicios**.
 
@@ -739,6 +745,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 
 ## 4.9 SMS originado en el móvil, MO-SMS (44/107 · BÁSICO)
 
+![Diagrama 4.9](img2/d_mosms.png)
+
+
 **Ejemplo:** A (612 111 111) envía a B (612 222 222) el SMS **«Llego a las 18:00»**. **No se establece una llamada de voz.**
 
 | Paso | Mensaje | Qué ocurre |
@@ -749,6 +758,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 | **4. Confirmación a A** | **RP-ACK** | El MSC A comunica el resultado al móvil: si la transferencia fue correcta, devuelve **RP-ACK**. A sabe que **el mensaje ha sido aceptado para su posterior entrega** |
 
 ## 4.10 SMS destinado a un móvil, MT-SMS (45/107 · BÁSICO)
+
+![Diagrama 4.10](img2/d_mtsms.png)
+
 
 **Continuación:** el SMSC debe entregar «Llego a las 18:00» a B (612 222 222). Necesita **averiguar qué MSC atiende a B** y luego **localizar el terminal**.
 
@@ -771,15 +783,14 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 |------|-----------|
 | **1. Situación inicial** | A está en la **celda X**; la llamada llega **desde el MSC B hasta el MSC X** |
 | **2. Movilidad y *handover*** | A se desplaza a la **celda Y**, controlada por el **BSC Y y el MSC Y**; **la llamada debe mantenerse durante el handover** |
-| **3. Nuevo camino de voz** | **El MSC X sigue como ancla** de la llamada y **establece un nuevo tramo de voz hacia el MSC Y**, que atiende al Móvil A. **La llamada continúa con el móvil B a través del MSC X** |
+| **3. Nuevo camino de voz** | **El MSC X sigue como ancla** de la llamada y **establece un nuevo tramo de voz hacia el MSC Y**, que atiende al Móvil A. **La llamada continúa con el móvil B a través del MSC Y** (pasando por el MSC X, que hace de ancla) |
 
-```
- Camino original:   MSC B ═══ MSC X ═══ BSC X ═══ BTS X ═══ Móvil A
- Tras el handover:  MSC B ═══ MSC X ═══ MSC Y ═══ BSC Y ═══ BTS Y ═══ Móvil A
-                           (ancla)   (nuevo tramo)
-```
+![Handover entre MSC durante una llamada](img2/s46.png)
 
 ## 4.12 *Handover* inter-MSC paso a paso (47/107 · BÁSICO)
+
+![Diagrama 4.12](img2/d_ho.png)
+
 
 **Ejemplo:** A mantiene una llamada con B y pasa de la **celda X (MSC X)** a la **celda Y (MSC Y)**, mismo operador. **MSC X permanece como MSC ancla.**
 
@@ -811,6 +822,8 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 
 ## 4.14 Servicios suplementarios de telefonía (49/107 · COMPL.)
 
+![Servicios suplementarios](img2/s49.png)
+
 | Servicio | Qué es |
 |----------|--------|
 | **Llamada en espera** | A está en conversación con B y **recibe una segunda llamada de C** (se le notifica) |
@@ -820,17 +833,11 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 
 ## 4.15 Dónde se implementan los servicios (50/107 · COMPL.)
 
-```
-                 HLR / plataforma de servicio
-                 (información del abonado y reglas de servicio)
-                       ▲ consulta de información   │ datos y reglas del servicio
-        Móvil A ◄══► MSC / central ◄══► Móvil B
-                  (señalización y tráfico de voz)
-```
+![Dónde se implementan los servicios](img2/s50.png)
 
 | # | Idea | Descripción |
 |---|------|-------------|
-| **1. Datos del servicio** | El **HLR** y las plataformas de servicio mantienen **la información y las reglas asociadas al abonado** | Ej.: **desvío de llamadas, restricción de llamadas, lista de números permitidos**; se consultan **cuando se necesita aplicar el servicio** |
+| **1. Datos del servicio** | El **HLR** y las plataformas de servicio mantienen **la información y las reglas asociadas al abonado** | Ej.: **desvío de llamadas, restricción de identidad, lista de números permitidos**; se consultan **cuando se necesita aplicar el servicio** |
 | **2. Decisión de la red** | **La central (MSC) aplica las condiciones del servicio**, usando la información recibida | Ej.: **decide desviar la llamada, restringir la presentación del número o establecer avisos**. **La decisión se toma en la red, no en el terminal** |
 | **3. Señalización** | Los protocolos **transportan la información necesaria** para tratar la llamada y aplicar el servicio | Ej.: **números de destino, indicadores de presentación, causas de liberación, parámetros del servicio**; se intercambia **entre entidades de la red y, en su caso, con los terminales** |
 
@@ -868,6 +875,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 > **Idea clave:** **el número marcado no determina necesariamente, por sí solo, el destino físico ni el operador que sirve al abonado.**
 
 ## 4.19 Control de saldo prepago (54/107 · BÁSICO)
+
+![Diagrama 4.19](img2/d_prepago.png)
+
 
 **Ejemplo:** el móvil A llama a B con **servicio prepago**; el saldo permite **autorizar inicialmente 60 segundos**. **El MSC A incorpora la función SSP**, **el SCP ejecuta la lógica** y **el SDP proporciona los datos de saldo**.
 
@@ -908,18 +918,14 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 | **Conexión PDN** | **Conectividad lógica entre el UE y una red de datos**; **se establece a través del P-GW**; **puede haber varias conexiones PDN** |
 | **Portadora EPS** | **Tratamiento de transporte con QoS**; **siempre existe una portadora por defecto**; **puede haber portadoras dedicadas** |
 
-```
- UE ─ eNodeB ═══ S-GW ═══ P-GW ══ Conexión PDN (APN "internet") ══► Internet
-                 │                 ├─ portadora EPS por defecto (APN internet)
-                 │                 └─ Conexión PDN (APN "ims") ═══► Servidores IMS
-                 ├─ portadora EPS por defecto (APN ims)
-                 └─ portadora EPS dedicada (opcional; p. ej. mayor QoS para IMS)
-   (en el acceso radio: E-RAB)
-```
+![APN, PDN y portadora EPS](img2/s55.png)
 
 **Secuencia:** (1) **Registro en EPS** → (2) **selección/solicitud de APN** → (3) **conexión PDN + portadora por defecto** → (4) **portadora dedicada (si hace falta)**.
 
 ## 5.2 Registro inicial del UE, *EPS attach* (56/107 · BÁSICO)
+
+![Diapositiva 56](img2/s56.png)
+
 
 **Ejemplo:** el UE A enciende LTE y se registra en el EPC (primera conexión, sin cambio de MME). **El eNB facilita el acceso; el MME gestiona la señalización NAS.**
 
@@ -936,6 +942,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 
 ## 5.3 Establecimiento de la portadora por defecto (57/107 · BÁSICO)
 
+![Diapositiva 57](img2/s57.png)
+
+
 **Ejemplo:** A solicita el **APN `internet`**.
 
 | Paso | Mensaje | Qué ocurre |
@@ -948,6 +957,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 
 ## 5.4 Actualización de área frente a *handover* (58/107 · BÁSICO)
 
+![Diapositiva 58](img2/s58.png)
+
+
 | | **UE en reposo · `RRC_IDLE`** | **UE conectado · `RRC_CONNECTED`** |
 |--|-------------------------------|-------------------------------------|
 | **Señalización** | **Control (NAS)** UE–MME | **Control (S1-MME)** y **paquetes (GTP-U)** vía S-GW |
@@ -956,6 +968,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 | **Resultado** | — | **La transferencia continúa sin interrupción significativa** |
 
 ## 5.5 *Handover* X2 entre eNB, paso a paso (59/107 · BÁSICO)
+
+![Diapositiva 59](img2/s59.png)
+
 
 **Ejemplo:** el UE pasa del **eNB A al eNB B** durante una sesión de datos. **El S-GW es el punto de anclaje de usuario; el MME controla la movilidad pero no transporta los datos.**
 
@@ -972,6 +987,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 *Referencia:* 3GPP TS 23.401 (§5.5), TS 36.423 (X2AP).
 
 ## 5.6 Dos soluciones para las llamadas de voz en 4G (60/107 · BÁSICO)
+
+![Diapositiva 60](img2/s60.png)
+
 
 | | **CS Fallback (CSFB)** | **VoLTE** (*Voice over LTE*) |
 |--|------------------------|-------------------------------|
@@ -996,6 +1014,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 
 ## 5.8 Registro en IMS para utilizar VoLTE (62/107 · BÁSICO)
 
+![Diapositiva 62](img2/s62.png)
+
+
 **Ejemplo:** UE A está registrado en LTE y tiene conectividad con IMS (**APN `ims`**); **descubre el P-CSCF** (p. ej. durante la configuración de conectividad).
 
 | Paso | Mensaje | Qué ocurre |
@@ -1009,6 +1030,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 *Referencia:* 3GPP TS 24.229; TS 29.228 (Diameter Cx).
 
 ## 5.9 Dos modelos de *roaming* de datos en 4G (63/107 · BÁSICO)
+
+![Diapositiva 63](img2/s63.png)
+
 
 | | **Home Routed (HR)** | **Local Breakout (LBO)** |
 |--|----------------------|---------------------------|
@@ -1025,12 +1049,7 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 
 ## 6.1 NAS, NGAP y sesiones PDU (64/107 · COMPL.)
 
-```
- UE ─(NAS · N1: 5GMM/5GSM, vía gNB)────────────────────────► AMF / SMF
- UE ─ gNB ─(NGAP · N2)─► AMF ─(N11)─► SMF ─(N4)─► UPF ─(N6)─► Red de datos (DN)
-         └──────────── GTP-U · N3 (datos de usuario) ────────► UPF
- Sesión PDU (DNN = "internet"):  Flujo QoS 1 (QFI=9, 5QI=9) · Flujo QoS 2 (QFI=2, 5QI=7)
-```
+![NAS, NGAP y sesiones PDU](img2/s64.png)
 
 | Elemento | Qué es |
 |----------|--------|
@@ -1040,7 +1059,7 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 | **Sesión PDU** | **Proporciona conectividad entre el UE y una red de datos (DN)**, **seleccionada mediante un DNN**; puede contener **varios flujos con distintos requisitos** |
 | **DNN** | Identifica la **red de datos** (*Data Network Name*) |
 | **QFI** | Identifica el **flujo QoS dentro de una sesión PDU** |
-| **5QI** | **Caracteriza el tratamiento QoS** del flujo (aparece como "SQI" en la figura) |
+| **5QI** | **Caracteriza el tratamiento QoS** del flujo |
 
 > **Aviso:** **el registro 5G NO implica automáticamente que exista una sesión PDU activa.**
 
@@ -1059,6 +1078,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 
 ## 6.3 Ejemplo de consulta entre funciones (66/107 · COMPL.)
 
+![Diapositiva 66](img2/s66.png)
+
+
 **Ejemplo:** durante el **registro de un UE**, el **AMF** (gestiona acceso y movilidad) necesita consultar en el **UDM** datos de suscripción.
 
 | Paso | Qué ocurre |
@@ -1070,6 +1092,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 > **Esta consulta pertenece al plano de control y no transporta datos de usuario.** *Referencia:* 3GPP TS 23.502; TS 29.503 (`Nudm_SDM`).
 
 ## 6.4 Registro inicial del UE, paso a paso (67/107 · COMPL.)
+
+![Diapositiva 67](img2/s67.png)
+
 
 **Ejemplo:** el UE se conecta a un gNB de una **red 5G SA**. **Actores:** UE · gNB · AMF · AUSF · UDM. **Situación inicial:** el UE encuentra cobertura NR y necesita **registrarse en el 5G Core**.
 
@@ -1086,6 +1111,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 
 ## 6.5 Establecimiento de una sesión PDU (68/107 · COMPL.)
 
+![Diapositiva 68](img2/s68.png)
+
+
 **Ejemplo:** el UE **ya registrado** solicita acceso al **DNN `internet`** mediante 5G SA. **Actores:** UE · gNB · AMF · SMF · UPF. Solicitará **el DNN `internet` y un identificador de sesión PDU**.
 
 | Paso | Mensajes | Qué ocurre |
@@ -1093,7 +1121,7 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 | **1. Petición NAS** | **NAS: PDU Session Establishment Request** · **N2: transporte NAS** | La señalización NAS identifica la sesión y puede indicar el **DNN** y el **S-NSSAI** solicitados; llega vía **gNB y AMF** |
 | **2. Selección de SMF** | **Create SM Context** | El AMF **selecciona una SMF** y le entrega la solicitud. **La SMF gestiona la sesión, no el transporte de paquetes** |
 | **3. Configurar UPF** | **N4: PFCP Session Establishment Request/Response** | La SMF **comprueba suscripción y políticas**, **elige la UPF** y **establece reglas mediante PFCP sobre N4**; la UPF devuelve los **parámetros del túnel** |
-| **4. Preparar acceso** | **N1/N2: PDU Session Accept + info** · **N2: PDU Resource Setup** | La SMF devuelve el **Accept** y **datos N2 para el gNB**; el AMF solicita **recursos radio y túnel N3** |
+| **4. Preparar acceso** | **N1/N2: PDU Session Accept + info** · **N2: PDU Resource Setup** · **NAS: Session Accept** (al UE) | La SMF devuelve el **Accept** y **datos N2 para el gNB**; el AMF solicita **recursos radio y túnel N3** |
 | **5. Confirmación N2** | **N2: Setup Response** · **Update SM Context** | El gNB da su **extremo N3**; el AMF lo devuelve a la SMF |
 | **6. Ajustar N4** | **N4: Session Modify** | La SMF actualiza la UPF para **dirigir el tráfico descendente hacia el gNB** |
 | **7. Sesión utilizable** | **N3: GTP-U (datos)** | Con N3 y N4 configurados, **el tráfico viaja por gNB–UPF mediante GTP-U, sin atravesar el AMF ni la SMF** |
@@ -1101,6 +1129,13 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 > **En 5G se gestionan sesiones PDU y flujos QoS, no portadoras EPS.** *Referencia:* 3GPP TS 23.502 (§4.3.2.2); TS 29.244 (PFCP).
 
 ## 6.6 *Handover* con cambio de UPF (69/107 y 70/107 · COMPL.)
+
+![Diapositiva 69](img2/s69.png)
+
+![Diapositiva 70](img2/2s70b.png)
+
+![Diapositiva 70](img2/s70c.png)
+
 
 | Fase | Camino de datos |
 |------|-----------------|
@@ -1136,6 +1171,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 
 ## 6.8 Voz en 5G: VoNR o *EPS fallback* (72/107 · COMPL.)
 
+![Diapositiva 72](img2/s72.png)
+
+
 | | **VoNR** (*Voice over NR*) | **EPS fallback** |
 |--|----------------------------|------------------|
 | **Dónde está el UE** | **Permanece en 5G NR** | **Inicialmente en 5G SA**; si VoNR no está disponible, **el acceso pasa a LTE/EPC** |
@@ -1151,13 +1189,7 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 
 ## 7.1 La centralita de una organización (73/107 · COMPL.)
 
-```
- Extensiones internas (201, 202, 203) ──SIP/IP (red local)──► PBX/PABX (IP-PBX)
-        plan de numeración · conmutación y enrutamiento · servicios y políticas (buzón de voz, desvíos…)
-                                  │ enlace exterior (troncal SIP o RDSI)
-                                  ▼
-                       Red pública / operador ──► números públicos (p. ej. 958 123 456)
-```
+![Centralita](img2/s73.png)
 
 | # | Función | Descripción |
 |---|---------|-------------|
@@ -1166,6 +1198,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 | **3. Acceso a la red pública** | **Troncal SIP o acceso RDSI** | Permite **realizar y recibir llamadas desde/hacia números públicos** (p. ej. 958 123 456) y **traduce entre la numeración interna (201) y la pública** |
 
 ## 7.2 Escenarios de llamada en una centralita (74/107 · COMPL.)
+
+![Diapositiva 74](img2/s74.png)
+
 
 | # | Escenario | Qué ocurre |
 |---|-----------|-----------|
@@ -1189,6 +1224,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 
 ## 7.4 Operadora, colas y servicios de hotel (76/107 · COMPL.)
 
+![Diapositiva 76](img2/s76.png)
+
+
 | Función | Descripción |
 |---------|-------------|
 | **ACD** (*Automatic Call Distribution*) | **Reparte las llamadas entrantes entre los agentes disponibles.** Ejemplo: llegan **4 llamadas**; **dos agentes las atienden y las otras dos quedan en cola de espera** |
@@ -1197,12 +1235,18 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 
 ## 7.5 Implementaciones de centralitas (77/107 · COMPL.)
 
+![Diapositiva 77](img2/s77.png)
+
+
 | | **KTS clásico** | **PABX** | **Centrex clásico** |
 |--|-----------------|----------|---------------------|
 | **Idea** | **Varios terminales comparten líneas de acceso**; **selección directa de línea** | **Centralita privada**: conmutación **dentro de la organización** y **enlaces exteriores** | **Funciones de centralita en la red pública**; **plan de numeración privado desde la red del operador** |
 | **Dónde reside la conmutación** | — (**no hay una centralita privada completa**) | **En la organización** | **En la central del operador** (extensiones 301, 302, 303 conectadas al operador) |
 
 ## 7.6 Centralita propia frente a centralita alojada (78/107 · COMPL.)
+
+![Diapositiva 78](img2/s78.png)
+
 
 | Aspecto | **IP-PBX propia** (en la empresa) | **IP-PBX alojada** (en el proveedor) |
 |---------|-----------------------------------|--------------------------------------|
@@ -1233,6 +1277,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 
 ## 8.1 Introducción a SIP, RTP y RTCP (80/107 · BÁSICO)
 
+![Diapositiva 80](img2/s80.png)
+
+
 | Protocolo | Para qué sirve | Papel |
 |-----------|----------------|-------|
 | **SIP** (*Session Initiation Protocol*) | **Establecer, modificar y terminar una sesión de comunicación** | **Control de sesión** entre los terminales (Usuario A ↔ Usuario B) |
@@ -1243,6 +1290,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 
 ## 8.2 TCP y UDP: impacto en el tiempo real (81/107 · BÁSICO)
 
+![Diapositiva 81](img2/s81.png)
+
+
 | | **TCP: entrega fiable y ordenada** | **UDP: continuidad temporal** |
 |--|------------------------------------|--------------------------------|
 | **Qué hace** | **Si falta un segmento, intenta recuperarlo antes de entregar los datos posteriores** a la aplicación | **No retransmite ni garantiza el orden**; la aplicación puede **seguir reproduciendo el audio recibido aunque se pierdan paquetes** |
@@ -1251,6 +1301,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 > **La voz sobre IP utiliza habitualmente UDP**; normalmente se emplea **RTP sobre UDP**.
 
 ## 8.3 RTP: transporte de audio y vídeo en tiempo real (82/107 y 83/107 · BÁSICO)
+
+![Diapositiva 82](img2/s82.png)
+
 
 **Ejemplo (figura):** el emisor envía paquetes RTP con **Seq 1000, 1001 y 1002**; **el 1001 se pierde** en la red IP.
 
@@ -1275,6 +1328,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 
 ## 8.4 RTCP: control de la comunicación en tiempo real (84/107 · BÁSICO)
 
+![Diapositiva 84](img2/s84.png)
+
+
 - **RTCP** (*Real-time Transport Control Protocol*) **acompaña a RTP: informa sobre la comunicación, pero NO transporta voz ni vídeo.**
 
 | Función | Descripción |
@@ -1290,6 +1346,9 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 
 ## 8.5 Sesiones RTP/RTCP: audio, vídeo y puertos (85/107 · BÁSICO)
 
+![Diapositiva 85](img2/s85.png)
+
+
 - **Cada extremo usa sus propios puertos UDP locales**; **los números de puerto en Alicia y Bob pueden coincidir o ser distintos.**
 - **RTP transporta los datos de audio o vídeo; RTCP transporta información de control y calidad.**
 
@@ -1298,10 +1357,13 @@ En el **núcleo 5G (5GC)**, los protocolos **comunican las funciones de control 
 | **Audio** | RTP **UDP 5004** · RTCP **UDP 5005** | RTP **UDP 6004** · RTCP **UDP 6005** |
 | **Vídeo** | RTP **UDP 5006** · RTCP **UDP 5007** | RTP **UDP 6006** · RTCP **UDP 6007** |
 
-- **Audio** = una sesión multimedia con su RTP y su RTCP; **vídeo** = otra sesión con su RTP y su RTCP. **Audio y vídeo no completan la misma sesión** (son sesiones separadas).
+- **Audio** = una sesión multimedia con su RTP y su RTCP; **vídeo** = otra sesión con su RTP y su RTCP. **Audio y vídeo no comparten la misma sesión** (son sesiones separadas).
 - **Opcionalmente**, RTP y RTCP pueden **multiplexarse en un mismo puerto** (*RTP/RTCP mux*, **RFC 5761**), aunque aquí se muestran separados. *Ejemplo con puertos RTP pares y RTCP impares consecutivos.*
 
 ## 8.6 SIP: funciones e identificación de usuarios (86/107 · BÁSICO)
+
+![Diapositiva 86](img2/s86.png)
+
 
 > **SIP** es un **protocolo de señalización** que permite **establecer, modificar y finalizar sesiones de comunicación multimedia sobre redes IP**.
 
@@ -1360,6 +1422,9 @@ a=rtpmap:96 H264/90000
 
 ## 8.9 SIP: registro de un usuario, paso a paso (89/107 · BÁSICO)
 
+![Diapositiva 89](img2/s89.png)
+
+
 **Ejemplo:** Bob usa un **agente de usuario (*User Agent, UA*)** (la aplicación SIP de su terminal) para registrar **`sip:bob@example.net`**. Actualmente usa la **IP 192.0.2.20**. El **Registrar** es el servidor que **procesa los registros SIP y actualiza la información de contacto.**
 
 | Paso | Mensaje | Qué ocurre |
@@ -1370,6 +1435,9 @@ a=rtpmap:96 H264/90000
 | **4. Registro aceptado** | **200 OK** | La red **actualiza la asociación entre la identidad SIP y el contacto actual**. **El registro tiene una vigencia determinada y debe renovarse** |
 
 ## 8.10 SIP: establecimiento y finalización de una llamada (90/107 · BÁSICO)
+
+![Diapositiva 90](img2/s90.png)
+
 
 **Escenario:** Alicia conoce la dirección SIP de Bob; ambos ejecutan un **UA** y **se comunican directamente (sin Proxy)**.
 
@@ -1398,14 +1466,7 @@ a=rtpmap:96 H264/90000
 
 **Ejemplo:** Alicia llama a **`sip:bob@example.net`**. Bob **ya está registrado**, pero Alicia **desconoce su contacto actual** (solo conoce su identidad SIP). **El Proxy SIP permite localizarlo.**
 
-```
- Alicia ──INVITE (+SDP)──► Proxy SIP ──consulta localización──► (Contact de Bob: sip:bob@192.0.2.20)
-                              │──INVITE──► Bob          ◄── 180 Ringing ── (reenviado a Alicia)
-                              ◄────────── 200 OK + SDP ───── (reenviado a Alicia)
- Alicia ──ACK (vía Record-Route)──► Bob
- Alicia ◄═════════ RTP: audio directo ═════════► Bob       (el Proxy no transporta el audio)
- Alicia ──BYE (vía Proxy)──► Bob ──200 OK──► Alicia
-```
+![Llamada SIP con Proxy](img2/s91.png)
 
 | Paso | Qué ocurre |
 |------|-----------|
@@ -1421,11 +1482,7 @@ a=rtpmap:96 H264/90000
 
 ## 8.12 IMS: servicios multimedia en redes móviles 4G y 5G (92/107 · BÁSICO)
 
-```
- Terminales (UE A/B, clientes SIP) ── gNB/eNB (5G NR / 4G LTE) ── 5GC / EPC (core móvil)
-       │  SIP: registro y control de sesiones ──► P-CSCF ─► I-CSCF ─► S-CSCF ─► Servidor de aplicaciones
-       └═══ RTP/RTCP: transporte de audio/vídeo (plano de usuario IP; los medios NO atraviesan los CSCF) ═══►
-```
+![Arquitectura IMS](img2/s92.png)
 
 | Bloque | Qué es |
 |--------|--------|
@@ -1436,6 +1493,9 @@ a=rtpmap:96 H264/90000
 > **Idea clave:** **en 4G y 5G, IMS utiliza SIP para controlar la comunicación; la voz y el vídeo viajan por RTP/RTCP en el plano de usuario IP.** **IMS aporta la lógica del servicio multimedia.**
 
 ## 8.13 VoLTE: establecimiento de una llamada mediante IMS (93/107 · BÁSICO)
+
+![Diapositiva 93](img2/s93.png)
+
 
 **Actores:** Terminal de Alicia (VoLTE) · Acceso LTE + EPC · **P-CSCF** · Red IMS (**I-CSCF/S-CSCF**) · Acceso LTE + EPC · Terminal de Bob (VoLTE).
 
@@ -1448,6 +1508,9 @@ a=rtpmap:96 H264/90000
 > **IMS controla la sesión mediante SIP; la voz viaja como RTP/RTCP sobre la conectividad LTE/EPC.**
 
 ## 8.14 Servicios de voz en 4G y 5G: VoLTE, VoNR y EPS Fallback (94/107 · BÁSICO)
+
+![Diapositiva 94](img2/s94.png)
+
 
 | | **VoLTE** | **VoNR** | **EPS Fallback** |
 |--|-----------|----------|------------------|
@@ -1467,6 +1530,9 @@ a=rtpmap:96 H264/90000
 
 ## 9.1 Qué ofrece la mensajería instantánea (95/107)
 
+![Diapositiva 95](img2/s95.png)
+
+
 | Función | Descripción |
 |---------|-------------|
 | **Contactos y presencia** | **Lista de contactos**, **presencia y estado**, **conversaciones individuales o en grupo** |
@@ -1478,6 +1544,9 @@ a=rtpmap:96 H264/90000
 > **Idea clave:** la mensajería instantánea puede **combinar comunicación interactiva, almacenamiento y sincronización.**
 
 ## 9.2 XMPP: mensajería y presencia extensibles (96/107)
+
+![Diapositiva 96](img2/s96.png)
+
 
 > **XMPP** (*Extensible Messaging and Presence Protocol*): **protocolo abierto basado en XML** (*Extensible Markup Language*) **para intercambiar mensajes y estados de presencia.**
 
@@ -1491,11 +1560,7 @@ a=rtpmap:96 H264/90000
 
 ## 9.3 XMPP: flujo federado de mensajes (97/107)
 
-```
- Cliente de Alicia ──C2S (TCP 5222)── Servidor XMPP example.org ──S2S (TCP 5269)── Servidor XMPP example.net ──C2S (TCP 5222)── Cliente de Bob
- alicia@example.org/portatil                                                                              bob@example.net/movil
-   1 Alicia envía mensaje a bob@example.net · 2 Encaminamiento al dominio example.net · 3 Entrega a Bob en su cliente
-```
+![XMPP federado](img2/s97.png)
 
 | Concepto | Descripción |
 |----------|-------------|
@@ -1506,6 +1571,9 @@ a=rtpmap:96 H264/90000
 > **El dominio del JID indica a qué servidor debe encaminarse el mensaje.**
 
 ## 9.4 XMPP: identidad del usuario mediante JID (98/107)
+
+![Diapositiva 98](img2/s98.png)
+
 
 > **JID** (*Jabber ID*): identidad XMPP. Ejemplo: **`alicia@example.org/portatil`**.
 
@@ -1545,6 +1613,9 @@ a=rtpmap:96 H264/90000
 
 ## 9.7 XMPP: intercambio de mensajes entre usuarios (101/107)
 
+![Diapositiva 101](img2/s101.png)
+
+
 **Ejemplo:** Alicia (`alicia@example.org`) envía un mensaje a Bob (`bob@example.net`). **Dominios diferentes; ambos conectados a sus servidores XMPP.**
 
 | Paso | Qué ocurre |
@@ -1578,6 +1649,9 @@ a=rtpmap:96 H264/90000
 > *Referencia:* RFC 6120 (§§5–6).
 
 ## 9.10 XMPP: recibos, estados y archivos (104/107, 105/107 y 106/107)
+
+![Diapositiva 106](img2/s106.png)
+
 
 **Confirmación de recepción (XEP-0184, *Message Delivery Receipts*):**
 
@@ -1664,7 +1738,7 @@ a=rtpmap:96 H264/90000
 ### 10.5 Handover por generación
 | | **2G inter-MSC** | **4G (X2)** | **5G (Xn)** |
 |--|------------------|-------------|-------------|
-| **Ancla** | **MSC X** (ancla) | **S-GW** | **UPF** (con posible cambio A → B) |
+| **Punto de anclaje en el ejemplo** | **MSC X** | **S-GW** | La UPF **puede cambiar** (A → B); permanecen AMF, SMF y la sesión PDU |
 | **Control** | MSC / BSC | **MME** | **AMF y SMF** |
 | **Mensaje clave al núcleo** | MAP PrepareHandover | **S1AP Path Switch Request** + Modify Bearer | **NGAP Path Switch Request** + N4 |
 
@@ -1747,6 +1821,12 @@ a=rtpmap:96 H264/90000
 | **BSSAP / BSSMAP / DTAP** | *Base Station System Application Part / BSS Management AP / Direct Transfer AP* |
 | **CC / CM / MM / RR** | *Call Control / Connection / Mobility / Radio Resource Management* (GSM) |
 | **CIC** | *Circuit Identification Code* |
+| **CAMEL / CAP** | *Customised Applications for Mobile networks Enhanced Logic / CAMEL Application Part* |
+| **AMF / SMF / UPF** | 5G: acceso y movilidad / sesiones / plano de usuario |
+| **AUSF / UDM** | 5G: autenticación / datos de usuario |
+| **SUPI / SUCI / 5G-GUTI** | Identidad permanente 5G / SUPI ocultado / identidad temporal |
+| **MME / HSS / S-GW / P-GW** | 4G: control de movilidad / datos de abonado / pasarela servidora / pasarela a la red de datos |
+| **BTS / BSC / BSS / MSC / GMSC** | GSM: estación base / su controlador / subsistema radio / central móvil / central móvil de entrada |
 | **CSCF** | *Call Session Control Function* (P-/I-/S-) |
 | **CSFB** | *Circuit-Switched Fallback* |
 | **DDI / DID** | *Direct Dial-In / Direct Inward Dialing* |
@@ -1804,9 +1884,9 @@ a=rtpmap:96 H264/90000
 | ¿Qué hace un búfer de reproducción y cuál es su compromiso? | Almacena paquetes antes de reproducirlos para **compensar el jitter**; **mayor búfer = más tolerancia pero más retardo** |
 | ¿Plano de control frente a plano de usuario? | **Señalización** (identificar, localizar, establecer/liberar, gestionar recursos) frente a **transporte de la información** (voz, vídeo, mensajes) |
 | ¿Cómo detecta la central que un teléfono está descolgado? | **Corriente de bucle de 20–60 mA** (≈ 0 si está colgado), con tensión continua de ≈ −48 V |
-| ¿Pulsos frente a DTMF? | **Interrupciones del bucle** (≈ 60 ms abierto / 40 ms cerrado) frente a **dos tonos simultáneos** |
+| ¿Pulsos frente a DTMF? | **Interrupciones del bucle** (≈ 60 ms abierto / 40–60 ms cerrado) frente a **dos tonos simultáneos** |
 | ¿Qué tonos forman el 5 en DTMF? | **770 Hz + 1336 Hz** |
-| ¿Cuánto vale el timbre fijo, la frecuencia de tonos y la cadencia de ocupado (Telefónica)? | Timbre **25 ± 3 Hz** (1,5 s / 3 s); tonos **425 ± 15 Hz**; ocupado **0,2 s / 0,2 s** |
+| En la red fija de Telefónica: ¿frecuencia y cadencia del timbre, frecuencia de los tonos y cadencia de ocupado? | Timbre **25 ± 3 Hz** (1,5 s / 3 s); tonos **425 ± 15 Hz**; ocupado **0,2 s / 0,2 s** |
 | ¿Confirma el tono de retorno que B contestó? | **No**: solo que se le está avisando |
 | IMSI / MSISDN / IMEI | **Suscripción / número de teléfono / equipo** |
 | SIM, USIM, ISIM, UICC, eSIM | **SIM** (aplicación de GSM); **USIM** (3G/4G/5G); **ISIM** (IMS); **UICC** = soporte seguro que las aloja; **eSIM** = perfiles digitales en eUICC |
