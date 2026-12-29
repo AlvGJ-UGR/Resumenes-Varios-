@@ -3171,8 +3171,7 @@ const withSrs = (c, fn) => { const m = srsMap(), e = m[c.id] || { ef: 2.5, iv: 0
 const TERM_A = /^\s*(?:[-*+]\s+)?\*\*([^*\n]{2,70})\*\*\s*[:：–—-]\s+(\S.{9,})$/, TERM_B = /^\s*(?:[-*+]\s+)?\*\*([^*\n]{2,70}?)[:：]\*\*\s*(\S.{9,})$/;
 function buildAuto() {
   S.gloss = []; S.docCards = (S.docCards || []).filter(c => !c.auto);
-  if (!flag('rv-auto', true)) return;
-  const seen = new Set(S.docCards.map(c => norm(c.q)));
+  const mk = flag('rv-autocards', false), seen = new Set(S.docCards.map(c => norm(c.q)));
   for (const d of allDocs()) {
     if (d.text == null) continue; let fence = false;
     for (const ln of d.text.split('\n')) {
@@ -3180,13 +3179,14 @@ function buildAuto() {
       const m = ln.match(TERM_A) || ln.match(TERM_B); if (!m) continue;
       const term = m[1].trim(), def = m[2].trim().replace(/\s+/g, ' ');
       S.gloss.push({ term, def, d });
+      if (!mk) continue;
       const q = 'Define: **' + term + '**'; if (seen.has(norm(q))) continue; seen.add(norm(q));
       S.docCards.push({ id: 'a:' + hash(d.path + term), q, a: def, subj: d.subj, path: d.path, sec: 'Glosario', auto: true });
     }
   }
 }
 document.addEventListener('rv-indexed', () => { buildAuto(); notifyDue(); if (S.view === 'tool:hoy' || S.view === 'tool:glosario') rerender(); });
-ACT['auto-toggle'] = () => { store.set('rv-auto', !flag('rv-auto', true)); buildAuto(); toast(flag('rv-auto', true) ? 'Tarjetas de definiciones activadas' : 'Tarjetas de definiciones desactivadas'); rerender(); renderSide(); };
+ACT['auto-toggle'] = () => { store.set('rv-autocards', !flag('rv-autocards', false)); buildAuto(); toast(flag('rv-autocards', false) ? 'Tarjetas de definiciones activadas' : 'Tarjetas de definiciones desactivadas'); rerender(); renderSide(); };
 
 /* ---- Interleaving ---- */
 function interleave(list) {
@@ -3214,7 +3214,7 @@ ACT['card-unsusp'] = () => {
 function addMiss(q) {
   const qm = store.get('rv-qmiss', {}), key = q.path || q.subj || '_'; qm[key] = (qm[key] || 0) + 1; store.set('rv-qmiss', qm);
   if (q.fromCard && q.cid) { withSrs({ id: q.cid }, e => { e.lap = (e.lap || 0) + 1; if (!e.first) e.first = today(); e.reps = 0; e.due = today(); }); return; }
-  if (!flag('rv-missauto', true)) return;
+  if (!flag('rv-missauto', false)) return;
   const mine = store.get(K.uc, []), a = q.opts[q.ok[0]];
   if (mine.some(c => norm(c.q) === norm(q.q))) return;
   mine.push({ id: uid(), q: q.q, a, subj: q.subj || '', path: q.path || '', sec: 'Mis fallos' }); store.set(K.uc, mine);
@@ -3326,9 +3326,9 @@ function glossList() {
 }
 function glosarioView() {
   if (needIdx('glosario', 'Glosario')) return; S.view = 'tool:glosario'; const F = UI.gl;
-  V(`<h1 class="ph">${ico('book')} Glosario</h1><p class="sub">Generado automáticamente a partir de las líneas <code>**término**: definición</code> de tus resúmenes. Cada una es también una tarjeta de memoria.</p>
+  V(`<h1 class="ph">${ico('book')} Glosario</h1><p class="sub">Generado automáticamente a partir de las líneas <code>**término**: definición</code> de tus resúmenes. Si quieres, puedes convertirlas también en tarjetas con el botón de abajo (desactivado por defecto).</p>
     <div class="pnl libf"><label class="sel grow"><span>Buscar</span><input type="search" class="inp" data-g="q" value="${esc(F.q)}" placeholder="Término o definición"></label><label class="sel"><span>Asignatura</span><select data-g="subj">${optHtml(subjOptions(), F.subj)}</select></label>
-    <button class="btn" data-act="auto-toggle">Tarjetas automáticas: ${flag('rv-auto', true) ? 'sí' : 'no'}</button></div><div id="gl"></div>`);
+    <button class="btn" data-act="auto-toggle">Crear tarjetas de las definiciones: ${flag('rv-autocards', false) ? 'sí' : 'no'}</button></div><div id="gl"></div>`);
   glossList();
 }
 document.addEventListener('input', e => { const g = e.target.dataset && e.target.dataset.g; if (g && S.view === 'tool:glosario') { UI.gl[g] = e.target.value; glossList(); } });
